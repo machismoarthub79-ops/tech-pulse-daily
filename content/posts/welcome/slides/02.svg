@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 488" width="390" height="488" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <rect width="390" height="488" fill="#0d1117"/>
+  <text x="32" y="56" fill="#58a6ff" font-size="12" font-weight="700">Four series</text>
+  <text x="32" y="96" fill="#e6edf3" font-size="26" font-weight="800">What you will find</text>
+  <g>
+    <rect x="32" y="128" width="326" height="72" rx="12" fill="#161b22" stroke="#30363d"/>
+    <rect x="32" y="128" width="4" height="72" rx="2" fill="#58a6ff"/>
+    <text x="52" y="158" fill="#e6edf3" font-size="15" font-weight="700">Salesforce QA and AI</text>
+    <text x="52" y="180" fill="#9aa4af" font-size="12">What to automate and what to review</text>
+
+    <rect x="32" y="212" width="326" height="72" rx="12" fill="#161b22" stroke="#30363d"/>
+    <rect x="32" y="212" width="4" height="72" rx="2" fill="#f85149"/>
+    <text x="52" y="242" fill="#e6edf3" font-size="15" font-weight="700">The Software Jobs Storm</text>
+    <text x="52" y="264" fill="#9aa4af" font-size="12">Junior hiring and what comes next</text>
+
+    <rect x="32" y="296" width="326" height="72" rx="12" fill="#161b22" stroke="#30363d"/>
+    <rect x="32" y="296" width="4" height="72" rx="2" fill="#3fb950"/>
+    <text x="52" y="326" fill="#e6edf3" font-size="15" font-weight="700">Skill Roadmap</text>
+    <text x="52" y="348" fill="#9aa4af" font-size="12">Skills worth learning, free and paid</text>
+
+    <rect x="32" y="380" width="326" height="72" rx="12" fill="#161b22" stroke="#30363d"/>
+    <rect x="32" y="380" width="4" height="72" rx="2" fill="#e3b341"/>
+    <text x="52" y="410" fill="#e6edf3" font-size="15" font-weight="700">Latest Tech News</text>
+    <text x="52" y="432" fill="#9aa4af" font-size="12">Short breakdowns that matter to builders</text>
+  </g>
+</svg>

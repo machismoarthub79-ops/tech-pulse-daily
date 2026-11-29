@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 488" width="390" height="488" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f85149"/><stop offset="1" stop-color="#e3b341"/></linearGradient></defs>
+  <rect width="390" height="488" fill="#0d1117"/>
+  <g opacity=".9">
+    <rect x="272" y="40" width="22" height="22" rx="4" fill="#3fb950" opacity=".5"/>
+    <rect x="300" y="40" width="22" height="22" rx="4" fill="#58a6ff" opacity=".3"/>
+    <rect x="328" y="40" width="22" height="22" rx="4" fill="#f85149" opacity=".7"/>
+    <rect x="272" y="68" width="22" height="22" rx="4" fill="#3fb950" opacity=".25"/>
+    <rect x="300" y="68" width="22" height="22" rx="4" fill="#3fb950" opacity=".6"/>
+    <rect x="328" y="68" width="22" height="22" rx="4" fill="#58a6ff" opacity=".45"/>
+  </g>
+  <text x="32" y="60" fill="#e3b341" font-size="12" font-weight="700">Tech Pulse Daily</text>
+  <text x="32" y="210" fill="#e6edf3" font-size="40" font-weight="800">Learn it</text>
+  <text x="32" y="256" fill="#e6edf3" font-size="40" font-weight="800">one slide</text>
+  <text x="32" y="302" fill="#e6edf3" font-size="40" font-weight="800">at a time.</text>
+  <rect x="32" y="326" width="40" height="4" rx="2" fill="url(#g)"/>
+  <text x="32" y="362" fill="#9aa4af" font-size="14">Salesforce QA, AI and tech careers.</text>
+  <rect x="32" y="420" width="326" height="1" fill="#30363d"/>
+  <text x="32" y="450" fill="#9aa4af" font-size="12">Swipe to see how this blog works</text>
+</svg>

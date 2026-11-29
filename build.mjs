@@ -1,0 +1,456 @@
+// Static site builder. No dependencies. Usage: node build.mjs
+// Env: SITE_BASE (path prefix, default "/"), SITE_URL (full origin+path, for RSS/sitemap/OG)
+import { readFile, writeFile, mkdir, readdir, cp, rm } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const OUT = path.join(ROOT, 'dist');
+const config = JSON.parse(await readFile(path.join(ROOT, 'site.config.json'), 'utf8'));
+
+let BASE = process.env.SITE_BASE ?? '/';
+if (!BASE.startsWith('/')) BASE = '/' + BASE;
+if (!BASE.endsWith('/')) BASE += '/';
+const SITE_URL = (process.env.SITE_URL ?? config.siteUrl ?? '').replace(/\/$/, '');
+const IMG_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.svg']);
+
+/* ---------- helpers ---------- */
+const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const slugify = (s) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+const safeHref = (u) => (/^\s*(javascript|data|vbscript):/i.test(u) ? '#' : u);
+const natural = (a, b) => a.localeCompare(b, undefined, { numeric: true });
+
+function parseFront(src) {
+  const m = src.replace(/\r/g, '').match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) return { data: {}, body: src };
+  const data = {};
+  for (const line of m[1].split('\n')) {
+    const i = line.indexOf(':');
+    if (i < 0) continue;
+    const key = line.slice(0, i).trim();
+    let val = line.slice(i + 1).trim();
+    if (val.startsWith('[') && val.endsWith(']')) {
+      val = val.slice(1, -1).split(',').map((s) => s.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+    } else val = val.replace(/^["']|["']$/g, '');
+    data[key] = val;
+  }
+  return { data, body: m[2] };
+}
+
+/* ---------- tiny markdown ---------- */
+function inline(s) {
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, u) => `<img src="${safeHref(u)}" alt="${alt}" loading="lazy">`);
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
+    const ext = /^https?:/i.test(u);
+    return `<a href="${safeHref(u)}"${ext ? ' rel="noopener noreferrer" target="_blank"' : ''}>${t}</a>`;
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  return s;
+}
+
+function markdown(src) {
+  const lines = src.replace(/\r/g, '').split('\n');
+  const out = [];
+  const isBlockStart = (l) => /^(#{1,4}\s|```|>\s?|[-*]\s+|\d+\.\s+)/.test(l);
+  let i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    if (l.startsWith('```')) {
+      const buf = []; i++;
+      while (i < lines.length && !lines[i].startsWith('```')) buf.push(lines[i++]);
+      i++;
+      out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`);
+      continue;
+    }
+    const h = l.match(/^(#{1,4})\s+(.*)$/);
+    if (h) {
+      const n = Math.max(2, h[1].length);
+      out.push(`<h${n} id="${slugify(h[2])}">${inline(h[2])}</h${n}>`);
+      i++; continue;
+    }
+    if (/^>\s?/.test(l)) {
+      const buf = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
+      out.push(`<blockquote>${inline(buf.join(' '))}</blockquote>`);
+      continue;
+    }
+    if (/^[-*]\s+/.test(l) || /^\d+\.\s+/.test(l)) {
+      const ordered = /^\d+\./.test(l);
+      const re = ordered ? /^\d+\.\s+/ : /^[-*]\s+/;
+      const items = [];
+      while (i < lines.length && re.test(lines[i])) items.push(`<li>${inline(lines[i++].replace(re, ''))}</li>`);
+      out.push(`<${ordered ? 'ol' : 'ul'}>${items.join('')}</${ordered ? 'ol' : 'ul'}>`);
+      continue;
+    }
+    const buf = [];
+    while (i < lines.length && lines[i].trim() && !isBlockStart(lines[i])) buf.push(lines[i++]);
+    out.push(`<p>${inline(buf.join(' '))}</p>`);
+  }
+  return out.join('\n');
+}
+
+/* ---------- load content ---------- */
+const seriesById = new Map(config.series.map((s) => [s.id, s]));
+const fallbackSeries = { id: 'other', title: 'Other', description: '', accent: '#8b949e' };
+const seriesOf = (p) => seriesById.get(p.series) ?? fallbackSeries;
+
+async function loadPosts() {
+  const dir = path.join(ROOT, 'content', 'posts');
+  const entries = await readdir(dir, { withFileTypes: true }).catch(() => []);
+  const posts = [];
+  for (const e of entries) {
+    if (!e.isDirectory()) continue;
+    const mdPath = path.join(dir, e.name, 'post.md');
+    const raw = await readFile(mdPath, 'utf8').catch(() => null);
+    if (raw == null) continue;
+    const { data, body } = parseFront(raw);
+    if (String(data.draft) === 'true') continue;
+    const slideDir = path.join(dir, e.name, 'slides');
+    const slideFiles = (await readdir(slideDir).catch(() => []))
+      .filter((f) => IMG_EXT.has(path.extname(f).toLowerCase())).sort(natural);
+    const words = body.trim().split(/\s+/).filter(Boolean).length;
+    posts.push({
+      slug: e.name,
+      title: data.title || e.name,
+      date: data.date || '1970-01-01',
+      series: data.series || 'other',
+      tags: Array.isArray(data.tags) ? data.tags : [],
+      summary: data.summary || '',
+      linkedin: data.linkedin || '',
+      slides: slideFiles,
+      html: markdown(body),
+      minutes: Math.max(1, Math.round(words / 200)),
+      srcDir: path.join(dir, e.name),
+    });
+  }
+  return posts.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+}
+
+/* ---------- templates ---------- */
+const abs = (p) => (SITE_URL ? SITE_URL + '/' + p.replace(/^\//, '') : BASE + p.replace(/^\//, ''));
+const slideUrl = (p, f) => `${BASE}posts/${p.slug}/slides/${encodeURIComponent(f)}`;
+
+const logoMark = `<svg class="logo-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="9" height="9" rx="2" fill="#3fb950"/><rect x="13" y="2" width="9" height="9" rx="2" fill="#58a6ff" opacity=".55"/><rect x="2" y="13" width="9" height="9" rx="2" fill="#f85149" opacity=".8"/><rect x="13" y="13" width="9" height="9" rx="2" fill="#3fb950" opacity=".35"/></svg>`;
+const icon = {
+  arrowL: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  arrowR: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ext: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  link: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  search: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  rss: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="18" r="1.6" fill="currentColor"/></svg>',
+};
+
+function layout({ title, description, path: pagePath = '', body, image, type = 'website', pageScripts = '' }) {
+  const fullTitle = pagePath === '' ? `${config.title}: ${config.tagline}` : `${title} | ${config.title}`;
+  const canonical = abs(pagePath);
+  const ogImage = image ? (image.startsWith('http') ? image : abs(image)) : '';
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(fullTitle)}</title>
+<meta name="description" content="${esc(description || config.description)}">
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="${esc(canonical)}">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="${esc(config.title)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description || config.description)}">
+<meta property="og:url" content="${esc(canonical)}">
+${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">\n<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
+<link rel="alternate" type="application/rss+xml" title="${esc(config.title)}" href="${BASE}feed.xml">
+<link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="${BASE}assets/style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="${BASE}">${logoMark}<span>${esc(config.title)}</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">${icon.menu}</button>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <a href="${BASE}#posts">Posts</a>
+      <a href="${BASE}#series">Series</a>
+      <a href="${BASE}#about">About</a>
+      <a class="btn btn-small" href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">Follow on LinkedIn ${icon.ext}</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+${body}
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>&copy; ${new Date().getUTCFullYear()} ${esc(config.author.name)}. Posts first shared on LinkedIn.</p>
+    <p class="foot-links"><a href="${BASE}feed.xml">${icon.rss} RSS feed</a><a href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn ${icon.ext}</a></p>
+  </div>
+</footer>
+<script src="${BASE}assets/bg.js" defer></script>
+<script src="${BASE}assets/app.js" defer></script>
+${pageScripts}
+</body>
+</html>
+`;
+}
+
+function cardHtml(p) {
+  const s = seriesOf(p);
+  const search = [p.title, p.summary, p.tags.join(' '), s.title].join(' ').toLowerCase();
+  const thumb = p.slides[0]
+    ? `<img src="${slideUrl(p, p.slides[0])}" alt="" width="390" height="488" loading="lazy" decoding="async">`
+    : `<span class="thumb-ph" aria-hidden="true">${esc(p.title.charAt(0).toUpperCase())}</span>`;
+  return `<article class="card" data-series="${esc(p.series)}" data-search="${esc(search)}" style="--accent:${s.accent}">
+  <a class="card-link" href="${BASE}posts/${p.slug}/">
+    <div class="thumb">${thumb}</div>
+    <div class="card-body">
+      <p class="series-name">${esc(s.title)}</p>
+      <h3>${esc(p.title)}</h3>
+      <p class="sum">${esc(p.summary)}</p>
+      <p class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time><span>${p.slides.length ? `${p.slides.length} slides` : `${p.minutes} min read`}</span></p>
+    </div>
+  </a>
+</article>`;
+}
+
+function homePage(posts) {
+  const latest = posts[0];
+  const usedSeries = config.series.filter((s) => posts.some((p) => p.series === s.id));
+  const featured = latest ? (() => {
+    const s = seriesOf(latest);
+    const img = latest.slides[0]
+      ? `<img src="${slideUrl(latest, latest.slides[0])}" alt="Cover slide of ${esc(latest.title)}" width="390" height="488">`
+      : `<span class="thumb-ph" aria-hidden="true">${esc(latest.title.charAt(0))}</span>`;
+    return `<a class="featured" href="${BASE}posts/${latest.slug}/" style="--accent:${s.accent}">
+      <span class="featured-label">Latest post</span>
+      <span class="stack"><span class="stack-frame">${img}</span></span>
+      <span class="featured-title">${esc(latest.title)}</span>
+      <span class="featured-meta">${esc(s.title)}</span>
+    </a>`;
+  })() : '';
+
+  const chips = [`<button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="count">${posts.length}</span></button>`]
+    .concat(usedSeries.map((s) => `<button type="button" class="chip" data-filter="${s.id}" aria-pressed="false" style="--accent:${s.accent}">${esc(s.title)} <span class="count">${posts.filter((p) => p.series === s.id).length}</span></button>`)).join('\n');
+
+  const seriesCards = config.series.map((s) => {
+    const n = posts.filter((p) => p.series === s.id).length;
+    return `<a class="series-card" href="${BASE}series/${s.id}/" style="--accent:${s.accent}">
+      <h3>${esc(s.title)}</h3>
+      <p>${esc(s.description)}</p>
+      <span class="series-count">${n} ${n === 1 ? 'post' : 'posts'}</span>
+    </a>`;
+  }).join('\n');
+
+  const body = `
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>${esc(config.tagline)}</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="lede">Every LinkedIn carousel I publish, collected here as a readable article with the original slides. Browse by series, search by topic, and share any post with a link.</p>
+      <div class="actions">
+        <a class="btn" href="#posts">Browse posts</a>
+        <a class="btn btn-ghost" href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">Follow on LinkedIn ${icon.ext}</a>
+      </div>
+    </div>
+    ${featured}
+  </div>
+</section>
+
+<section id="posts" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>All posts</h2>
+      <div class="search">
+        <label for="q" class="visually-hidden">Search posts</label>
+        ${icon.search}
+        <input id="q" type="search" placeholder="Search posts" autocomplete="off">
+      </div>
+    </div>
+    <div class="chips" role="group" aria-label="Filter by series">
+${chips}
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite">${posts.length} ${posts.length === 1 ? 'post' : 'posts'}</p>
+    <div class="grid" id="grid">
+${posts.map(cardHtml).join('\n')}
+    </div>
+    <div class="empty" id="empty" hidden>
+      <p>No posts match that search.</p>
+      <button class="btn btn-ghost" type="button" id="reset">Clear search and filters</button>
+    </div>
+  </div>
+</section>
+
+<section id="series" class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Series</h2></div>
+    <div class="series-grid">
+${seriesCards}
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section about">
+  <div class="wrap about-grid">
+    <h2>About</h2>
+    <div>
+      <p class="about-name">${esc(config.author.name)}</p>
+      <p class="about-bio">${esc(config.author.bio)}</p>
+      <a class="btn btn-ghost" href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">Connect on LinkedIn ${icon.ext}</a>
+    </div>
+  </div>
+</section>`;
+  return layout({
+    title: config.title, description: config.description, path: '', body,
+    image: latest?.slides[0] ? `posts/${latest.slug}/slides/${latest.slides[0]}` : '',
+  });
+}
+
+function postPage(p, posts) {
+  const s = seriesOf(p);
+  const idx = posts.indexOf(p);
+  const newer = posts[idx - 1];
+  const older = posts[idx + 1];
+  const total = p.slides.length;
+
+  const viewer = total ? `
+<div class="viewer" data-total="${total}">
+  <div class="slides" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Slides for ${esc(p.title)}">
+${p.slides.map((f, n) => `    <figure class="slide"><img src="${slideUrl(p, f)}" alt="Slide ${n + 1} of ${total}: ${esc(p.title)}" width="390" height="488" ${n === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`).join('\n')}
+  </div>
+  <div class="viewer-bar">
+    <button type="button" class="icon-btn" data-dir="-1" aria-label="Previous slide">${icon.arrowL}</button>
+    <div class="dots" role="group" aria-label="Choose slide">
+${p.slides.map((_, n) => `      <button type="button" class="dot" data-i="${n}" aria-label="Go to slide ${n + 1}"${n === 0 ? ' aria-current="true"' : ''}></button>`).join('\n')}
+    </div>
+    <button type="button" class="icon-btn" data-dir="1" aria-label="Next slide">${icon.arrowR}</button>
+  </div>
+  <p class="counter" aria-live="polite"><span data-current>1</span> of ${total}</p>
+</div>` : '';
+
+  const body = `
+<article class="post" style="--accent:${s.accent}">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="${BASE}">Home</a><span aria-hidden="true">/</span><a href="${BASE}series/${s.id}/">${esc(s.title)}</a>
+    </nav>
+    <div class="post-grid${total ? '' : ' no-viewer'}">
+      ${viewer}
+      <div class="post-main">
+        <p class="series-name">${esc(s.title)}</p>
+        <h1>${esc(p.title)}</h1>
+        <p class="meta big"><time datetime="${p.date}">${fmtDate(p.date)}</time><span>${total ? `${total} slides` : `${p.minutes} min read`}</span></p>
+        <div class="actions">
+          ${p.linkedin ? `<a class="btn" href="${esc(p.linkedin)}" rel="noopener noreferrer" target="_blank">View on LinkedIn ${icon.ext}</a>` : ''}
+          <button class="btn btn-ghost" type="button" data-copy>${icon.link} <span>Copy link</span></button>
+        </div>
+        <div class="prose">
+${p.html}
+        </div>
+        ${p.tags.length ? `<ul class="tags" aria-label="Tags">${p.tags.map((t) => `<li>#${esc(t)}</li>`).join('')}</ul>` : ''}
+      </div>
+    </div>
+    <nav class="pager" aria-label="More posts">
+      ${older ? `<a class="pager-link" href="${BASE}posts/${older.slug}/"><span class="pager-dir">Older</span><span>${esc(older.title)}</span></a>` : '<span></span>'}
+      ${newer ? `<a class="pager-link next" href="${BASE}posts/${newer.slug}/"><span class="pager-dir">Newer</span><span>${esc(newer.title)}</span></a>` : '<span></span>'}
+    </nav>
+  </div>
+</article>`;
+  return layout({
+    title: p.title, description: p.summary, path: `posts/${p.slug}/`, body, type: 'article',
+    image: p.slides[0] ? `posts/${p.slug}/slides/${p.slides[0]}` : '',
+  });
+}
+
+function seriesPage(s, posts) {
+  const list = posts.filter((p) => p.series === s.id);
+  const body = `
+<section class="section series-page" style="--accent:${s.accent}">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${BASE}">Home</a><span aria-hidden="true">/</span><a href="${BASE}#series">Series</a></nav>
+    <h1>${esc(s.title)}</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lede">${esc(s.description)}</p>
+    ${list.length ? `<div class="grid">\n${list.map(cardHtml).join('\n')}\n</div>` : `<div class="empty"><p>No posts in this series yet.</p><a class="btn btn-ghost" href="${BASE}#posts">Browse all posts</a></div>`}
+  </div>
+</section>`;
+  return layout({ title: s.title, description: s.description, path: `series/${s.id}/`, body });
+}
+
+function notFoundPage() {
+  const body = `
+<section class="section">
+  <div class="wrap narrow">
+    <h1>Page not found</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lede">That link does not lead anywhere. The post may have moved or the address has a typo.</p>
+    <div class="actions"><a class="btn" href="${BASE}">Go to all posts</a></div>
+  </div>
+</section>`;
+  return layout({ title: 'Page not found', description: 'Page not found', path: '404.html', body });
+}
+
+function feedXml(posts) {
+  const items = posts.slice(0, 30).map((p) => `  <item>
+    <title>${esc(p.title)}</title>
+    <link>${esc(abs(`posts/${p.slug}/`))}</link>
+    <guid>${esc(abs(`posts/${p.slug}/`))}</guid>
+    <pubDate>${new Date(p.date + 'T12:00:00Z').toUTCString()}</pubDate>
+    <description>${esc(p.summary)}</description>
+  </item>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>${esc(config.title)}</title>
+  <link>${esc(abs(''))}</link>
+  <description>${esc(config.description)}</description>
+${items}
+</channel>
+</rss>
+`;
+}
+
+function sitemapXml(posts) {
+  const urls = ['', ...config.series.map((s) => `series/${s.id}/`), ...posts.map((p) => `posts/${p.slug}/`)];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${esc(abs(u))}</loc></url>`).join('\n')}
+</urlset>
+`;
+}
+
+/* ---------- write ---------- */
+async function write(rel, content) {
+  const file = path.join(OUT, rel);
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, content);
+}
+
+const posts = await loadPosts();
+await rm(OUT, { recursive: true, force: true });
+await mkdir(OUT, { recursive: true });
+await cp(path.join(ROOT, 'src', 'assets'), path.join(OUT, 'assets'), { recursive: true });
+await write('.nojekyll', '');
+await write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0d1117"/><rect x="4" y="4" width="7" height="7" rx="1.5" fill="#3fb950"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="#58a6ff" opacity=".6"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="#f85149"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="#3fb950" opacity=".4"/></svg>`);
+await write('index.html', homePage(posts));
+await write('404.html', notFoundPage());
+for (const s of config.series) await write(`series/${s.id}/index.html`, seriesPage(s, posts));
+for (const p of posts) {
+  await write(`posts/${p.slug}/index.html`, postPage(p, posts));
+  if (p.slides.length) await cp(path.join(p.srcDir, 'slides'), path.join(OUT, 'posts', p.slug, 'slides'), { recursive: true });
+}
+await write('feed.xml', feedXml(posts));
+await write('sitemap.xml', sitemapXml(posts));
+await write('robots.txt', `User-agent: *\nAllow: /\n${SITE_URL ? `Sitemap: ${SITE_URL}/sitemap.xml\n` : ''}`);
+
+console.log(`Built ${posts.length} post(s), ${config.series.length} series -> dist/ (base "${BASE}")`);

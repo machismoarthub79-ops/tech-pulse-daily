@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 488" width="390" height="488" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f85149"/><stop offset="1" stop-color="#e3b341"/></linearGradient></defs>
+  <rect width="390" height="488" fill="#0d1117"/>
+  <text x="32" y="150" fill="#e6edf3" font-size="32" font-weight="800">Read it, search it,</text>
+  <text x="32" y="192" fill="#e6edf3" font-size="32" font-weight="800">share the link.</text>
+  <rect x="32" y="214" width="40" height="4" rx="2" fill="url(#g)"/>
+  <text x="32" y="254" fill="#9aa4af" font-size="14">Every carousel gets a full write-up</text>
+  <text x="32" y="276" fill="#9aa4af" font-size="14">below its slides.</text>
+  <rect x="32" y="320" width="326" height="48" rx="12" fill="#161b22" stroke="#30363d"/>
+  <text x="52" y="350" fill="#3fb950" font-size="14" font-weight="700">&#10003;</text>
+  <text x="76" y="350" fill="#e6edf3" font-size="13">Swipe or use the arrow keys</text>
+  <rect x="32" y="380" width="326" height="48" rx="12" fill="#161b22" stroke="#30363d"/>
+  <text x="52" y="410" fill="#3fb950" font-size="14" font-weight="700">&#10003;</text>
+  <text x="76" y="410" fill="#e6edf3" font-size="13">Filter by series, search by topic</text>
+</svg>

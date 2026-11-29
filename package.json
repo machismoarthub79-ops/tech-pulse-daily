@@ -1,0 +1,13 @@
+{
+  "name": "tech-pulse-daily",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static blog for LinkedIn carousel posts. No dependencies.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "new": "node scripts/new-post.mjs"
+  }
+}
