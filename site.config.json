@@ -8,6 +8,42 @@
     "bio": "Salesforce QA engineer and AI practitioner. I turn what I learn into short visual posts so others can learn it faster.",
     "linkedin": "https://www.linkedin.com/in/manikanth-m-9a274237"
   },
+  "projects": [
+    {
+      "id": "wrux",
+      "title": "Wrux",
+      "status": "Working on",
+      "active": true,
+      "accent": "#e3b341",
+      "summary": "A wrist-mounted Linux terminal and smartwatch, built as a personal hardware project.",
+      "points": [
+        "Raspberry Pi Zero 2 W with a 2-inch SPI display",
+        "V1 hardware assembly is under way and all V1 parts are ordered",
+        "Voice AI and heart rate monitoring are planned for V2"
+      ],
+      "tags": ["Raspberry Pi", "Linux", "Hardware"],
+      "links": [{ "label": "Visit project site", "url": "https://project-wrux.vercel.app" }]
+    },
+    {
+      "id": "french-learning-hub",
+      "title": "French Learning Hub",
+      "status": "Built",
+      "active": false,
+      "accent": "#58a6ff",
+      "summary": "A small site for working through a 16-module French curriculum, from the alphabet to asking questions.",
+      "points": [
+        "Verb conjugation drills covering 676 verbs",
+        "Pronunciation, articles, adjectives, numbers, reading practice and a full-tense conjugator",
+        "Shared French text-to-speech so every page can read words aloud",
+        "Plain HTML, CSS and JavaScript with no build step"
+      ],
+      "tags": ["HTML", "JavaScript", "Speech synthesis"],
+      "links": [
+        { "label": "Open the site", "url": "https://machismoarthub79-ops.github.io/French-learning-hub/" },
+        { "label": "View on GitHub", "url": "https://github.com/machismoarthub79-ops/French-learning-hub" }
+      ]
+    }
+  ],
   "series": [
     {
       "id": "salesforce-qa-ai",
