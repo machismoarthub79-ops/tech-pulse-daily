@@ -183,7 +183,7 @@ ${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">\n<meta name="t
     <nav id="site-nav" class="nav" aria-label="Main">
       <a href="${BASE}#posts">Posts</a>
       <a href="${BASE}#series">Series</a>
-      <a href="${BASE}#projects">Projects</a>
+      <a href="${BASE}projects/">Projects</a>
       <a href="${BASE}#about">About</a>
       <a class="btn btn-small" href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">Follow on LinkedIn ${icon.ext}</a>
     </nav>
@@ -195,7 +195,7 @@ ${body}
 <footer class="site-footer">
   <div class="wrap foot">
     <p>&copy; ${new Date().getUTCFullYear()} ${esc(config.author.name)}. Posts first shared on LinkedIn${config.author.instagram ? ' and Instagram' : ''}.</p>
-    <p class="foot-links"><a href="${BASE}feed.xml">${icon.rss} RSS feed</a><a href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn ${icon.ext}</a>${config.author.instagram ? `<a href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Instagram ${icon.ext}</a>` : ''}</p>
+    <p class="foot-links"><a href="${BASE}projects/">Projects</a><a href="${BASE}feed.xml">${icon.rss} RSS feed</a><a href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn ${icon.ext}</a>${config.author.instagram ? `<a href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Instagram ${icon.ext}</a>` : ''}</p>
   </div>
 </footer>
 <script src="${BASE}assets/bg.js" defer></script>
@@ -253,15 +253,6 @@ function homePage(posts) {
     </a>`;
   }).join('\n');
 
-  const projectCards = (config.projects ?? []).map((pr) => `<article class="project" style="--accent:${pr.accent}">
-      <p class="status-pill${pr.active ? ' active' : ''}"><span class="status-dot" aria-hidden="true"></span>${esc(pr.status)}</p>
-      <h3>${esc(pr.title)}</h3>
-      <p class="project-sum">${esc(pr.summary)}</p>
-      <ul class="project-points">${pr.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <ul class="tags" aria-label="Technologies">${pr.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-      <div class="project-links">${pr.links.map((l) => `<a class="btn btn-ghost" href="${esc(l.url)}" rel="noopener noreferrer" target="_blank">${esc(l.label)} ${icon.ext}</a>`).join('')}</div>
-    </article>`).join('\n');
-
   const body = `
 <section class="hero">
   <div class="wrap hero-grid">
@@ -312,16 +303,6 @@ ${seriesCards}
   </div>
 </section>
 
-${projectCards ? `<section id="projects" class="section">
-  <div class="wrap">
-    <div class="section-head"><h2>Projects</h2></div>
-    <p class="lede projects-lede">Things I have built or am building.</p>
-    <div class="project-grid">
-${projectCards}
-    </div>
-  </div>
-</section>
-` : ''}
 <section id="about" class="section about">
   <div class="wrap about-grid">
     <h2>About</h2>
@@ -396,6 +377,42 @@ ${p.html}
   });
 }
 
+function projectCard(pr) {
+  return `<article class="project" id="${esc(pr.id)}" style="--accent:${pr.accent}">
+      <p class="status-pill${pr.active ? ' active' : ''}"><span class="status-dot" aria-hidden="true"></span>${esc(pr.status)}</p>
+      <h2>${esc(pr.title)}</h2>
+      <p class="project-sum">${esc(pr.summary)}</p>
+      <ul class="project-points">${pr.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <ul class="tags" aria-label="Technologies">${pr.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      <div class="project-links">${pr.links.map((l) => `<a class="btn btn-ghost" href="${esc(l.url)}" rel="noopener noreferrer" target="_blank">${esc(l.label)} ${icon.ext}</a>`).join('')}</div>
+    </article>`;
+}
+
+function projectsPage() {
+  const list = config.projects ?? [];
+  const body = `
+<section class="section projects-page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${BASE}">Home</a><span aria-hidden="true">/</span><span>Projects</span></nav>
+    <h1>Projects</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lede">Things I have built or am building.</p>
+    <div class="projects-layout">
+      <aside class="proj-side" aria-label="Project list">
+        <button class="proj-toggle" type="button" aria-expanded="false" aria-controls="proj-list"><span>All projects <span class="proj-count">${list.length}</span></span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="proj-list" id="proj-list">
+${list.map((pr) => `          <li><a href="#${esc(pr.id)}" style="--accent:${pr.accent}"><span class="status-dot${pr.active ? ' active' : ''}" aria-hidden="true"></span><span>${esc(pr.title)}</span><small>${esc(pr.status)}</small></a></li>`).join('\n')}
+        </ul>
+      </aside>
+      <div class="project-stack">
+${list.map(projectCard).join('\n')}
+      </div>
+    </div>
+  </div>
+</section>`;
+  return layout({ title: 'Projects', description: 'Projects built or in progress.', path: 'projects/', body });
+}
+
 function seriesPage(s, posts) {
   const list = posts.filter((p) => p.series === s.id);
   const body = `
@@ -445,7 +462,7 @@ ${items}
 }
 
 function sitemapXml(posts) {
-  const urls = ['', ...config.series.map((s) => `series/${s.id}/`), ...posts.map((p) => `posts/${p.slug}/`)];
+  const urls = ['', ...((config.projects ?? []).length ? ['projects/'] : []), ...config.series.map((s) => `series/${s.id}/`), ...posts.map((p) => `posts/${p.slug}/`)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${esc(abs(u))}</loc></url>`).join('\n')}
@@ -468,6 +485,7 @@ await write('.nojekyll', '');
 await write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0d1117"/><rect x="4" y="4" width="7" height="7" rx="1.5" fill="#3fb950"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="#58a6ff" opacity=".6"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="#f85149"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="#3fb950" opacity=".4"/></svg>`);
 await write('index.html', homePage(posts));
 await write('404.html', notFoundPage());
+if ((config.projects ?? []).length) await write('projects/index.html', projectsPage());
 for (const s of config.series) await write(`series/${s.id}/index.html`, seriesPage(s, posts));
 for (const p of posts) {
   await write(`posts/${p.slug}/index.html`, postPage(p, posts));
