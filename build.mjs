@@ -122,6 +122,7 @@ async function loadPosts() {
       tags: Array.isArray(data.tags) ? data.tags : [],
       summary: data.summary || '',
       linkedin: data.linkedin || '',
+      instagram: data.instagram || '',
       slides: slideFiles,
       html: markdown(body),
       minutes: Math.max(1, Math.round(words / 200)),
@@ -193,8 +194,8 @@ ${body}
 </main>
 <footer class="site-footer">
   <div class="wrap foot">
-    <p>&copy; ${new Date().getUTCFullYear()} ${esc(config.author.name)}. Posts first shared on LinkedIn.</p>
-    <p class="foot-links"><a href="${BASE}feed.xml">${icon.rss} RSS feed</a><a href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn ${icon.ext}</a></p>
+    <p>&copy; ${new Date().getUTCFullYear()} ${esc(config.author.name)}. Posts first shared on LinkedIn${config.author.instagram ? ' and Instagram' : ''}.</p>
+    <p class="foot-links"><a href="${BASE}feed.xml">${icon.rss} RSS feed</a><a href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn ${icon.ext}</a>${config.author.instagram ? `<a href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Instagram ${icon.ext}</a>` : ''}</p>
   </div>
 </footer>
 <script src="${BASE}assets/bg.js" defer></script>
@@ -271,6 +272,7 @@ function homePage(posts) {
       <div class="actions">
         <a class="btn" href="#posts">Browse posts</a>
         <a class="btn btn-ghost" href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">Follow on LinkedIn ${icon.ext}</a>
+        ${config.author.instagram ? `<a class="btn btn-ghost" href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Follow on Instagram ${icon.ext}</a>` : ''}
       </div>
     </div>
     ${featured}
@@ -327,6 +329,7 @@ ${projectCards}
       <p class="about-name">${esc(config.author.name)}</p>
       <p class="about-bio">${esc(config.author.bio)}</p>
       <a class="btn btn-ghost" href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">Connect on LinkedIn ${icon.ext}</a>
+      ${config.author.instagram ? `<a class="btn btn-ghost" href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Follow ${esc(config.author.instagramHandle || 'on Instagram')} on Instagram ${icon.ext}</a>` : ''}
     </div>
   </div>
 </section>`;
@@ -372,6 +375,7 @@ ${p.slides.map((_, n) => `      <button type="button" class="dot" data-i="${n}" 
         <p class="meta big"><time datetime="${p.date}">${fmtDate(p.date)}</time><span>${total ? `${total} slides` : `${p.minutes} min read`}</span></p>
         <div class="actions">
           ${p.linkedin ? `<a class="btn" href="${esc(p.linkedin)}" rel="noopener noreferrer" target="_blank">View on LinkedIn ${icon.ext}</a>` : ''}
+          ${p.instagram ? `<a class="btn btn-ghost" href="${esc(p.instagram)}" rel="noopener noreferrer" target="_blank">Watch the reel ${icon.ext}</a>` : ''}
           <button class="btn btn-ghost" type="button" data-copy>${icon.link} <span>Copy link</span></button>
         </div>
         <div class="prose">
