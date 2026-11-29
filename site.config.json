@@ -1,0 +1,37 @@
+{
+  "title": "Tech Pulse Daily",
+  "tagline": "Salesforce QA, AI and tech careers, one slide at a time.",
+  "description": "LinkedIn carousel posts on Salesforce QA, AI and tech careers, collected as readable articles.",
+  "siteUrl": "",
+  "author": {
+    "name": "Manikanth M",
+    "bio": "Salesforce QA engineer and AI practitioner. I turn what I learn into short visual posts so others can learn it faster.",
+    "linkedin": "https://www.linkedin.com/in/manikanth-m-9a274237"
+  },
+  "series": [
+    {
+      "id": "salesforce-qa-ai",
+      "title": "Salesforce QA and AI",
+      "description": "How AI changes testing on Salesforce: what to automate, what to review, what to distrust.",
+      "accent": "#58a6ff"
+    },
+    {
+      "id": "software-jobs-storm",
+      "title": "The Software Jobs Storm",
+      "description": "Why junior engineer hiring slowed down and what the next few years could look like.",
+      "accent": "#f85149"
+    },
+    {
+      "id": "skill-roadmap",
+      "title": "Skill Roadmap",
+      "description": "The skills worth learning next, one at a time, with free and paid ways to start.",
+      "accent": "#3fb950"
+    },
+    {
+      "id": "tech-news",
+      "title": "Latest Tech News",
+      "description": "Short breakdowns of tech stories that matter to people who build and test software.",
+      "accent": "#e3b341"
+    }
+  ]
+}

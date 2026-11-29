@@ -1,0 +1,92 @@
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* mobile nav */
+  const toggle = $('.nav-toggle');
+  const nav = $('#site-nav');
+  if (toggle && nav) {
+    const set = (open) => { nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); };
+    toggle.addEventListener('click', () => set(!nav.classList.contains('open')));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  }
+
+  /* home: search + series filter */
+  const grid = $('#grid');
+  if (grid) {
+    const cards = $$('.card', grid);
+    const chips = $$('.chip');
+    const q = $('#q');
+    const status = $('#status');
+    const empty = $('#empty');
+    let series = 'all';
+
+    const apply = () => {
+      const term = (q.value || '').trim().toLowerCase();
+      let shown = 0;
+      for (const c of cards) {
+        const ok = (series === 'all' || c.dataset.series === series) && (!term || c.dataset.search.includes(term));
+        c.hidden = !ok;
+        if (ok) shown++;
+      }
+      status.textContent = `${shown} ${shown === 1 ? 'post' : 'posts'}`;
+      empty.hidden = shown !== 0;
+    };
+
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      series = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      apply();
+    }));
+    q.addEventListener('input', apply);
+    $('#reset')?.addEventListener('click', () => {
+      q.value = ''; series = 'all';
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === 'all')));
+      apply();
+    });
+  }
+
+  /* post: slide viewer */
+  const viewer = $('.viewer');
+  if (viewer) {
+    const track = $('.slides', viewer);
+    const dots = $$('.dot', viewer);
+    const label = $('[data-current]', viewer);
+    const total = dots.length;
+    const index = () => Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / track.clientWidth)));
+    const go = (i) => {
+      const n = Math.max(0, Math.min(total - 1, i));
+      track.scrollTo({ left: n * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    const sync = () => {
+      const i = index();
+      dots.forEach((d, n) => (n === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      label.textContent = String(i + 1);
+    };
+    let t = 0;
+    track.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(sync); }, { passive: true });
+    dots.forEach((d, n) => d.addEventListener('click', () => go(n)));
+    $$('[data-dir]', viewer).forEach((b) => b.addEventListener('click', () => go(index() + Number(b.dataset.dir))));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
+    });
+    window.addEventListener('resize', () => go(index()));
+  }
+
+  /* post: copy link */
+  const copy = $('[data-copy]');
+  if (copy) {
+    const text = $('span', copy);
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        text.textContent = 'Link copied';
+      } catch {
+        text.textContent = 'Copy failed. Copy it from the address bar.';
+      }
+      setTimeout(() => (text.textContent = 'Copy link'), 2200);
+    });
+  }
+})();
