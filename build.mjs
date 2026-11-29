@@ -182,6 +182,7 @@ ${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">\n<meta name="t
     <nav id="site-nav" class="nav" aria-label="Main">
       <a href="${BASE}#posts">Posts</a>
       <a href="${BASE}#series">Series</a>
+      <a href="${BASE}#projects">Projects</a>
       <a href="${BASE}#about">About</a>
       <a class="btn btn-small" href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">Follow on LinkedIn ${icon.ext}</a>
     </nav>
@@ -251,6 +252,15 @@ function homePage(posts) {
     </a>`;
   }).join('\n');
 
+  const projectCards = (config.projects ?? []).map((pr) => `<article class="project" style="--accent:${pr.accent}">
+      <p class="status-pill${pr.active ? ' active' : ''}"><span class="status-dot" aria-hidden="true"></span>${esc(pr.status)}</p>
+      <h3>${esc(pr.title)}</h3>
+      <p class="project-sum">${esc(pr.summary)}</p>
+      <ul class="project-points">${pr.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <ul class="tags" aria-label="Technologies">${pr.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      <div class="project-links">${pr.links.map((l) => `<a class="btn btn-ghost" href="${esc(l.url)}" rel="noopener noreferrer" target="_blank">${esc(l.label)} ${icon.ext}</a>`).join('')}</div>
+    </article>`).join('\n');
+
   const body = `
 <section class="hero">
   <div class="wrap hero-grid">
@@ -300,6 +310,16 @@ ${seriesCards}
   </div>
 </section>
 
+${projectCards ? `<section id="projects" class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Projects</h2></div>
+    <p class="lede projects-lede">Things I have built or am building.</p>
+    <div class="project-grid">
+${projectCards}
+    </div>
+  </div>
+</section>
+` : ''}
 <section id="about" class="section about">
   <div class="wrap about-grid">
     <h2>About</h2>

@@ -185,6 +185,23 @@ h3 { font-size: 1.125rem; font-weight: 700; }
 .series-page h1 { margin-top: 18px; }
 .series-page .lede { margin-bottom: 32px; }
 
+/* projects */
+.projects-lede { margin: -8px 0 24px; }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.project { display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: var(--radius); }
+.project h3 { font-size: 1.25rem; }
+.project-sum { margin: 0; color: var(--text); font-size: .9375rem; line-height: 1.55; }
+.project-points { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+.project-points li { margin-bottom: 6px; }
+.project .tags { margin: 0; }
+.project-links { margin-top: auto; padding-top: 8px; }
+.status-pill { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin: 0; padding: 2px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: .8125rem; font-weight: 600; color: var(--muted); }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.status-pill.active { color: var(--text); border-color: var(--accent); }
+.status-pill.active .status-dot { background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (max-width: 1000px) { .project-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* about */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; padding-top: 36px; border-top: 1px solid var(--border); }
 .about-name { margin: 0 0 8px; font-size: 1.25rem; font-weight: 700; }
