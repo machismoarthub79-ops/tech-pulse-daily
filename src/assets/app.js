@@ -12,6 +12,18 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   }
 
+  /* projects: collapsible list on mobile, highlight current */
+  const ptoggle = $('.proj-toggle');
+  const plist = $('#proj-list');
+  if (ptoggle && plist) {
+    const setP = (open) => { plist.classList.toggle('open', open); ptoggle.setAttribute('aria-expanded', String(open)); };
+    ptoggle.addEventListener('click', () => setP(!plist.classList.contains('open')));
+    plist.addEventListener('click', (e) => { if (e.target.closest('a')) setP(false); });
+    const mark = () => $$('a', plist).forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === location.hash)));
+    window.addEventListener('hashchange', mark);
+    mark();
+  }
+
   /* home: search + series filter */
   const grid = $('#grid');
   if (grid) {
