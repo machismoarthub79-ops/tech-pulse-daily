@@ -5,13 +5,12 @@ series: skill-roadmap
 tags: [ai-agents, github-actions, playwright, gemini, qa, free-tools]
 summary: Four unusual agent projects, two for beginners and two for intermediate builders, each run end to end on free tiers with no server and no chatbot clone.
 linkedin: https://lnkd.in/p/gEs-9mPx
+instagram: https://www.instagram.com/reel/DgVj7UnKVRr/
 ---
 
 Most "build an AI agent" tutorials end with a chatbot that answers questions about a PDF. That is a fine first step, but it does not teach you what makes an agent useful: a loop, a few tools, a trigger and a guardrail. This post gives you four small projects that do real work for a QA or engineering team, and every one of them runs on free tiers.
 
 Pick one, build it over a weekend, and you will understand agents better than from ten demos.
-
-Prefer to watch? The 50-second reel is on [Instagram](https://www.instagram.com/reel/DgVj7UnKVRr/). The original carousel is on [LinkedIn](https://lnkd.in/p/gEs-9mPx).
 
 ## What an agent actually is
 
