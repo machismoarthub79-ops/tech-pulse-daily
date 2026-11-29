@@ -187,7 +187,8 @@ h3 { font-size: 1.125rem; font-weight: 700; }
 
 /* projects */
 .projects-lede { margin: -8px 0 24px; }
-.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.project-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .project { display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: var(--radius); }
 .project h3 { font-size: 1.25rem; }
 .project-sum { margin: 0; color: var(--text); font-size: .9375rem; line-height: 1.55; }

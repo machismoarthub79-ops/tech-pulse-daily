@@ -25,22 +25,6 @@
       "links": [{ "label": "Visit project site", "url": "https://project-wrux.vercel.app" }]
     },
     {
-      "id": "loan-closure-tracker",
-      "title": "Loan Closure Tracker",
-      "status": "Built",
-      "active": false,
-      "accent": "#3fb950",
-      "summary": "A static website that tracks loan payoff with the snowball method and daily reducing interest (Actual/365).",
-      "points": [
-        "Multiple loans, dated interest rate changes and extra payments",
-        "Summary compares the snowball plan with EMI-only: debt-free date, interest and time saved",
-        "Data is encrypted in the browser behind a 6-digit PIN, with optional encrypted cloud sync",
-        "CSV export and unit tests for the calculation engine"
-      ],
-      "tags": ["JavaScript", "Web Crypto", "Firebase"],
-      "links": [{ "label": "View on GitHub", "url": "https://github.com/machismoarthub79-ops/HomeLoanTracker" }]
-    },
-    {
       "id": "french-learning-hub",
       "title": "French Learning Hub",
       "status": "Built",
@@ -54,7 +38,10 @@
         "Plain HTML, CSS and JavaScript with no build step"
       ],
       "tags": ["HTML", "JavaScript", "Speech synthesis"],
-      "links": [{ "label": "View on GitHub", "url": "https://github.com/machismoarthub79-ops/French-learning-hub" }]
+      "links": [
+        { "label": "Open the site", "url": "https://machismoarthub79-ops.github.io/French-learning-hub/" },
+        { "label": "View on GitHub", "url": "https://github.com/machismoarthub79-ops/French-learning-hub" }
+      ]
     }
   ],
   "series": [
