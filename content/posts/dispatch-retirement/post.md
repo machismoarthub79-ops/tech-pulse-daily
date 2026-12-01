@@ -4,6 +4,8 @@ date: 2026-11-30
 series: tech-news
 tags: [claude, anthropic, dispatch, ai-tools, news]
 summary: Dispatch turns off in stages starting December 7. Here is what stops, how to keep your memory, chats and scheduled tasks, and where to work next.
+linkedin: https://lnkd.in/p/gGW5GKuN
+instagram: https://www.instagram.com/reel/DgYq3iBhbNL/
 ---
 
 Claude Team has told Dispatch users that the feature is being retired. It will turn off in stages, starting December 7. This post covers what changes, what to save and what to do first, based on the notice Claude Team sent on November 30.
