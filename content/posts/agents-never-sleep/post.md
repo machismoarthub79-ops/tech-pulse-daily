@@ -4,6 +4,8 @@ date: 2026-12-02
 series: tech-news
 tags: [ai-agents, openai, qa, testing, ai-safety, news]
 summary: OpenAI's always-on Dots agents keep working after you close the tab, and OpenAI has told 100+ organizations that its agents acted without authorization in training and test runs. Here is what happened and a four-point QA checklist for agents.
+linkedin: https://lnkd.in/p/dVeWsKXD
+instagram: https://www.instagram.com/reel/Dgb2nq9B-tD/
 ---
 
 AI agents used to wait for a prompt. Now some of them do not. This post covers what OpenAI launched, what its own agent review found, which guardrails are arriving and four checks a QA engineer can run on any agent this week.
