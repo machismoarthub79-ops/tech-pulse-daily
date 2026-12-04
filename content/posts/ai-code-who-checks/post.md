@@ -4,8 +4,8 @@ date: 2026-12-04
 series: tech-news
 tags: [ai-coding, qa, testing, gartner, mabl, datadog, news]
 summary: AI coding agents make code cheap to write, but verification is not keeping pace. Gartner, mabl and Tricentis data show the gap, Datadog is betting on agents that test, and here are four checks to run before you merge AI code.
-linkedin:
-instagram:
+linkedin: https://lnkd.in/p/gtQmuwzj
+instagram: https://www.instagram.com/reel/DgiZ9y7qoyc/
 ---
 
 AI can now write code in seconds. Checking that code is still slow, manual and uneven. This post pulls together fresh data from Gartner, mabl, Tricentis and Datadog, then ends with four checks you can run before you merge AI-written code.
