@@ -317,9 +317,11 @@ h3 { font-size: 1.125rem; font-weight: 700; }
 .mascot-projects { --mh: 180px; margin: 28px auto 0; }
 @media (max-width: 860px) {
   .mascot-hero { --mh: 104px; left: auto; right: 10px; bottom: auto; top: -64px; z-index: 0; }
-  .mascot-projects { display: none; }
+  .proj-side { display: flex; flex-direction: column; }
+  .mascot-projects { --mh: 110px; order: -1; align-self: flex-end; margin: 0 12px -2px 0; position: relative; z-index: 1; }
   .about-side { flex-direction: row; align-items: flex-end; justify-content: space-between; }
-  .mascot-about { --mh: 130px; }
+  .about-side h2 { margin-bottom: 4px; }
+  .mascot-about { --mh: 112px; }
 }
 @media (max-width: 420px) {
   .mascot-present, .mascot-thumbs { --mh: 76px; }
