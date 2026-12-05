@@ -4,6 +4,9 @@ date: 2026-12-05
 series: tech-news
 tags: [ai-agents, agent-skills, anthropic, claude, ai-engineering, news]
 summary: Anthropic engineers say the industry should stop building a new agent for every job and package expertise as skills instead. Here is what a skill is, how it loads, why agents are not dead, and four rules for structuring your own.
+linkedin: https://lnkd.in/p/gP6D2Bdm
+instagram: https://www.instagram.com/reel/DglIVz7K6OG/
+youtube: https://youtube.com/shorts/BnvMyo6r2Dw
 ---
 
 Everyone is racing to build more agents. Two Anthropic engineers say that is the wrong move. Barry Zhang and Mahesh Murag argued at the AI Engineer Code Summit that you need one general agent and a library of skills, not a new custom agent for every job. This post covers what a skill is, how it loads, why agents are not dead, and four rules for structuring your own.

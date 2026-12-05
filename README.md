@@ -12,10 +12,10 @@ This creates `content/posts/my-post-slug/` with a `post.md` and an empty `slides
 
 1. Edit `post.md`. The text under the front matter supports headings, lists, bold, italic, links, quotes and code.
 2. Export your carousel slides as images and put them in `slides/` named `01.png`, `02.png` and so on. PNG, JPG, WebP and SVG all work.
-3. Set `linkedin:` to the post URL if you want a "View on LinkedIn" button, and `instagram:` to the reel URL for a "Watch the reel" button.
+3. Set `linkedin:` to the post URL if you want a "View on LinkedIn" button, `instagram:` to the reel URL for a "Watch the reel" button, and `youtube:` to the Shorts URL for a "Watch on YouTube" button.
 4. Set `series:` to one of the ids in `site.config.json`.
 
-Front matter fields: `title`, `date` (YYYY-MM-DD), `series`, `tags`, `summary`, `linkedin`, `instagram`, and `draft: true` to hide a post.
+Front matter fields: `title`, `date` (YYYY-MM-DD), `series`, `tags`, `summary`, `linkedin`, `instagram`, `youtube`, and `draft: true` to hide a post.
 
 ## Preview locally
 
