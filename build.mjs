@@ -147,6 +147,9 @@ const icon = {
   rss: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="18" r="1.6" fill="currentColor"/></svg>',
 };
 
+// Mascot cutouts (src/assets/mascot/*.webp, transparent PNG/WebP). Decorative, so hidden from screen readers.
+const mascot = (name, cls) => `<img class="mascot ${cls}" src="${BASE}assets/mascot/${name}.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">`;
+
 function layout({ title, description, path: pagePath = '', body, image, type = 'website', pageScripts = '' }) {
   const fullTitle = pagePath === '' ? `${config.title}: ${config.tagline}` : `${title} | ${config.title}`;
   const canonical = abs(pagePath);
@@ -266,14 +269,14 @@ function homePage(posts) {
         ${config.author.instagram ? `<a class="btn btn-ghost" href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Follow on Instagram ${icon.ext}</a>` : ''}
       </div>
     </div>
-    ${featured}
+    <div class="featured-wrap">${featured}${mascot('wave', 'mascot-hero')}</div>
   </div>
 </section>
 
 <section id="posts" class="section">
   <div class="wrap">
     <div class="section-head">
-      <h2>All posts</h2>
+      <div class="head-mascot">${mascot('present', 'mascot-present')}<h2>All posts</h2></div>
       <div class="search">
         <label for="q" class="visually-hidden">Search posts</label>
         ${icon.search}
@@ -288,6 +291,7 @@ ${chips}
 ${posts.map(cardHtml).join('\n')}
     </div>
     <div class="empty" id="empty" hidden>
+      ${mascot('shrug', 'mascot-empty')}
       <p>No posts match that search.</p>
       <button class="btn btn-ghost" type="button" id="reset">Clear search and filters</button>
     </div>
@@ -296,7 +300,7 @@ ${posts.map(cardHtml).join('\n')}
 
 <section id="series" class="section">
   <div class="wrap">
-    <div class="section-head"><h2>Series</h2></div>
+    <div class="section-head"><div class="head-mascot"><h2>Series</h2>${mascot('thumbs', 'mascot-thumbs')}</div></div>
     <div class="series-grid">
 ${seriesCards}
     </div>
@@ -305,7 +309,7 @@ ${seriesCards}
 
 <section id="about" class="section about">
   <div class="wrap about-grid">
-    <h2>About</h2>
+    <div class="about-side"><h2>About</h2>${mascot('crossed', 'mascot-about')}</div>
     <div>
       <p class="about-name">${esc(config.author.name)}</p>
       <p class="about-bio">${esc(config.author.bio)}</p>
@@ -403,6 +407,7 @@ function projectsPage() {
         <ul class="proj-list" id="proj-list">
 ${list.map((pr) => `          <li><a href="#${esc(pr.id)}" style="--accent:${pr.accent}"><span class="status-dot${pr.active ? ' active' : ''}" aria-hidden="true"></span><span>${esc(pr.title)}</span><small>${esc(pr.status)}</small></a></li>`).join('\n')}
         </ul>
+        ${mascot('laptop', 'mascot-projects')}
       </aside>
       <div class="project-stack">
 ${list.map(projectCard).join('\n')}
@@ -422,7 +427,7 @@ function seriesPage(s, posts) {
     <h1>${esc(s.title)}</h1>
     <div class="rule" aria-hidden="true"></div>
     <p class="lede">${esc(s.description)}</p>
-    ${list.length ? `<div class="grid">\n${list.map(cardHtml).join('\n')}\n</div>` : `<div class="empty"><p>No posts in this series yet.</p><a class="btn btn-ghost" href="${BASE}#posts">Browse all posts</a></div>`}
+    ${list.length ? `<div class="grid">\n${list.map(cardHtml).join('\n')}\n</div>` : `<div class="empty">${mascot('shrug', 'mascot-empty')}<p>No posts in this series yet.</p><a class="btn btn-ghost" href="${BASE}#posts">Browse all posts</a></div>`}
   </div>
 </section>`;
   return layout({ title: s.title, description: s.description, path: `series/${s.id}/`, body });
