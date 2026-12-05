@@ -101,6 +101,10 @@ h3 { font-size: 1.125rem; font-weight: 700; }
 .lede { color: var(--muted); font-size: 1.125rem; max-width: 56ch; margin: 0; }
 .rule { width: 40px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--red), var(--amber)); margin: 22px 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn svg { flex: none; }
+.follow { margin-top: 36px; padding: 20px 22px 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.follow-title { margin: 0; font-weight: 700; color: var(--text); }
+.follow .actions { margin-top: 14px; }
 
 /* hero */
 .hero { padding: clamp(40px, 8vw, 96px) 0 clamp(32px, 6vw, 64px); }

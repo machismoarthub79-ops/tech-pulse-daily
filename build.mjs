@@ -123,6 +123,7 @@ async function loadPosts() {
       summary: data.summary || '',
       linkedin: data.linkedin || '',
       instagram: data.instagram || '',
+      youtube: data.youtube || '',
       slides: slideFiles,
       html: markdown(body),
       minutes: Math.max(1, Math.round(words / 200)),
@@ -144,6 +145,7 @@ const icon = {
   link: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   search: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   menu: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  play: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 9.5l4 2.5-4 2.5z" fill="currentColor"/></svg>',
   rss: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="18" r="1.6" fill="currentColor"/></svg>',
 };
 
@@ -188,7 +190,7 @@ ${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">\n<meta name="t
       <a href="${BASE}#series">Series</a>
       <a href="${BASE}projects/">Projects</a>
       <a href="${BASE}#about">About</a>
-      <a class="btn btn-small" href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">Follow on LinkedIn ${icon.ext}</a>
+      ${config.author.youtube ? `<a class="btn btn-small" href="${esc(config.author.youtube)}" rel="noopener noreferrer" target="_blank">${icon.play} Follow on YouTube</a>` : `<a class="btn btn-small" href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">Follow on LinkedIn ${icon.ext}</a>`}
     </nav>
   </div>
 </header>
@@ -198,7 +200,7 @@ ${body}
 <footer class="site-footer">
   <div class="wrap foot">
     <p>&copy; ${new Date().getUTCFullYear()} ${esc(config.author.name)}. Posts first shared on LinkedIn${config.author.instagram ? ' and Instagram' : ''}.</p>
-    <p class="foot-links"><a href="${BASE}projects/">Projects</a><a href="${BASE}feed.xml">${icon.rss} RSS feed</a><a href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn ${icon.ext}</a>${config.author.instagram ? `<a href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Instagram ${icon.ext}</a>` : ''}</p>
+    <p class="foot-links"><a href="${BASE}projects/">Projects</a><a href="${BASE}feed.xml">${icon.rss} RSS feed</a><a href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn ${icon.ext}</a>${config.author.instagram ? `<a href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Instagram ${icon.ext}</a>` : ''}${config.author.youtube ? `<a href="${esc(config.author.youtube)}" rel="noopener noreferrer" target="_blank">YouTube ${icon.ext}</a>` : ''}</p>
   </div>
 </footer>
 <script src="${BASE}assets/bg.js" defer></script>
@@ -267,6 +269,7 @@ function homePage(posts) {
         <a class="btn" href="#posts">Browse posts</a>
         <a class="btn btn-ghost" href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">Follow on LinkedIn ${icon.ext}</a>
         ${config.author.instagram ? `<a class="btn btn-ghost" href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Follow on Instagram ${icon.ext}</a>` : ''}
+        ${config.author.youtube ? `<a class="btn btn-ghost" href="${esc(config.author.youtube)}" rel="noopener noreferrer" target="_blank">${icon.play} Follow on YouTube</a>` : ''}
       </div>
     </div>
     <div class="featured-wrap">${featured}${mascot('wave', 'mascot-hero')}</div>
@@ -361,11 +364,20 @@ ${p.slides.map((_, n) => `      <button type="button" class="dot" data-i="${n}" 
         <div class="actions">
           ${p.linkedin ? `<a class="btn" href="${esc(p.linkedin)}" rel="noopener noreferrer" target="_blank">View on LinkedIn ${icon.ext}</a>` : ''}
           ${p.instagram ? `<a class="btn btn-ghost" href="${esc(p.instagram)}" rel="noopener noreferrer" target="_blank">Watch the reel ${icon.ext}</a>` : ''}
+          ${p.youtube ? `<a class="btn btn-ghost" href="${esc(p.youtube)}" rel="noopener noreferrer" target="_blank">${icon.play} Watch on YouTube</a>` : ''}
           <button class="btn btn-ghost" type="button" data-copy>${icon.link} <span>Copy link</span></button>
         </div>
         <div class="prose">
 ${p.html}
         </div>
+        <aside class="follow" aria-label="Follow">
+          <p class="follow-title">Follow for more</p>
+          <div class="actions">
+            ${config.author.youtube ? `<a class="btn" href="${esc(config.author.youtube)}" rel="noopener noreferrer" target="_blank">${icon.play} Follow on YouTube</a>` : ''}
+            ${config.author.instagram ? `<a class="btn btn-ghost" href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Follow ${esc(config.author.instagramHandle || 'on Instagram')} ${icon.ext}</a>` : ''}
+            <a class="btn btn-ghost" href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">Follow on LinkedIn ${icon.ext}</a>
+          </div>
+        </aside>
         ${p.tags.length ? `<ul class="tags" aria-label="Tags">${p.tags.map((t) => `<li>#${esc(t)}</li>`).join('')}</ul>` : ''}
       </div>
     </div>

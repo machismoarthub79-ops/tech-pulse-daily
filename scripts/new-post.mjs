@@ -22,6 +22,8 @@ series: salesforce-qa-ai
 tags: [salesforce, qa, ai]
 summary: One or two sentences shown on the post card and in link previews.
 linkedin:
+instagram:
+youtube:
 ---
 
 Paste the LinkedIn caption or write the full article here.
