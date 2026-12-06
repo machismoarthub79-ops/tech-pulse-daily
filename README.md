@@ -25,7 +25,7 @@ Front matter fields: `title`, `date` (YYYY-MM-DD), `series`, `tags`, `summary`, 
 node scripts/sync-skills.mjs   # refresh content/skills.json from GitHub
 ```
 
-The deploy workflow runs the sync before every build, and also runs on its own every 6 hours, so a new skill shows up within 6 hours with no action. For instant updates, add `.github/workflows/notify-site.yml` to the skills repo:
+The deploy workflow runs the sync before every build, and also runs on its own every 4 hours, so a new skill shows up within 4 hours with no action. For instant updates, add `.github/workflows/notify-site.yml` to the skills repo:
 
 ```yaml
 name: Notify site
