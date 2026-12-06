@@ -25,7 +25,11 @@ Front matter fields: `title`, `date` (YYYY-MM-DD), `series`, `tags`, `summary`, 
 node scripts/sync-skills.mjs   # refresh content/skills.json from GitHub
 ```
 
-The deploy workflow runs the sync before every build. Run it yourself and commit `content/skills.json` if you want the snapshot updated. Add `"mascot": "laptop"` (wave, present, laptop, thumbs, crossed, shrug) to a skill in that file to force a pose, though the next sync overwrites it.
+The deploy workflow runs the sync before every build. Run it yourself and commit `content/skills.json` if you want the snapshot updated. Pose rules live in `MASCOT_RULES` in `build.mjs`.
+
+## Mascot poses
+
+`src/assets/mascot/poses/` holds 29 poses, shown with `mascot('poses/<id>', 'css-class')` in `build.mjs`. `content/mascot-poses.json` lists each pose with tags and a use hint. The full source library (`content/mascot/mascot_poses_library.json`) and the contact sheet next to it are kept for reference and are not published.
 
 ## Preview locally
 

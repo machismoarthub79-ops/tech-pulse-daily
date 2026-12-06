@@ -300,7 +300,7 @@ ${chips}
 ${posts.map(cardHtml).join('\n')}
     </div>
     <div class="empty" id="empty" hidden>
-      ${mascot('shrug', 'mascot-empty')}
+      ${mascot('poses/shrug_open', 'mascot-empty')}
       <p>No posts match that search.</p>
       <button class="btn btn-ghost" type="button" id="reset">Clear search and filters</button>
     </div>
@@ -309,7 +309,7 @@ ${posts.map(cardHtml).join('\n')}
 
 <section id="series" class="section">
   <div class="wrap">
-    <div class="section-head"><div class="head-mascot"><h2>Series</h2>${mascot('thumbs', 'mascot-thumbs')}</div></div>
+    <div class="section-head"><div class="head-mascot"><h2>Series</h2>${mascot('poses/counting_hand', 'mascot-thumbs')}</div></div>
     <div class="series-grid">
 ${seriesCards}
     </div>
@@ -377,7 +377,7 @@ ${p.slides.map((_, n) => `      <button type="button" class="dot" data-i="${n}" 
 ${p.html}
         </div>
         <aside class="follow" aria-label="Follow">
-          <p class="follow-title">Follow for more</p>
+          <div class="follow-head"><p class="follow-title">Follow for more</p>${mascot('poses/point_down', 'mascot-follow')}</div>
           <div class="actions">
             ${config.author.youtube ? `<a class="btn" href="${esc(config.author.youtube)}" rel="noopener noreferrer" target="_blank">${icon.play} Follow on YouTube</a>` : ''}
             ${config.author.instagram ? `<a class="btn btn-ghost" href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Follow ${esc(config.author.instagramHandle || 'on Instagram')} ${icon.ext}</a>` : ''}
@@ -438,13 +438,15 @@ ${list.map(projectCard).join('\n')}
 
 // Pick a mascot pose that fits the skill's content. Override by setting "mascot" on a skill entry.
 const MASCOT_RULES = [
-  [/image|photo|picture|video|design|visual|upscal|logo|slide|diagram/i, 'present'],
-  [/code|script|build|deploy|test|debug|git|api|automat|data|sql|cli/i, 'laptop'],
-  [/review|audit|check|validate|lint|security|warn|block/i, 'crossed'],
-  [/write|summar|explain|teach|learn|guide|plan/i, 'wave'],
+  [/image|photo|picture|video|design|visual|upscal|logo|slide|diagram/i, 'present_tilt'],
+  [/phone|mobile|app\b|demo/i, 'phone_show'],
+  [/code|script|build|deploy|test|debug|git|api|automat|data|sql|cli/i, 'rub_hands'],
+  [/review|audit|check|validate|lint|security|warn|block/i, 'arms_crossed'],
+  [/write|summar|explain|teach|learn|guide|plan|note/i, 'notebook'],
+  [/audio|podcast|voice|speech|listen/i, 'headphones_call'],
 ];
-const MASCOT_POOL = ['thumbs', 'present', 'laptop', 'wave', 'crossed'];
-const skillMascot = (k, i) => k.mascot || (MASCOT_RULES.find(([re]) => re.test(`${k.name} ${k.description}`)) || [])[1] || MASCOT_POOL[i % MASCOT_POOL.length];
+const MASCOT_POOL = ['finger_up', 'thumbs_up', 'hands_on_hips', 'point_self', 'peace_sign'];
+const skillMascot = (k, i) => 'poses/' + (k.mascot || (MASCOT_RULES.find(([re]) => re.test(`${k.name} ${k.description}`)) || [])[1] || MASCOT_POOL[i % MASCOT_POOL.length]);
 const titleCase = (s) => s.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 const ACCENTS = ['#3fb950', '#58a6ff', '#e3b341', '#f85149'];
 
@@ -465,11 +467,11 @@ function skillsPage(skills) {
 <section class="section skills-page">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="${BASE}">Home</a><span aria-hidden="true">/</span><span>Skills</span></nav>
-    <div class="head-mascot"><h1>Skills</h1>${mascot('thumbs', 'mascot-thumbs')}</div>
+    <div class="head-mascot"><h1>Skills</h1>${mascot('poses/present_right', 'mascot-thumbs')}</div>
     <div class="rule" aria-hidden="true"></div>
     <p class="lede">Reusable skills I build for AI assistants like Claude. Each tile is one skill from my open repo. Copy the folder and it works.</p>
     <p class="status">${skills.length} ${skills.length === 1 ? 'skill' : 'skills'} &middot; <a href="${esc(repoUrl)}" rel="noopener noreferrer" target="_blank">machismoarthub79-ops/claude-skills</a></p>
-    ${skills.length ? `<div class="skill-grid">\n${skills.map(skillCard).join('\n')}\n</div>` : `<div class="empty">${mascot('shrug', 'mascot-empty')}<p>No skills published yet.</p></div>`}
+    ${skills.length ? `<div class="skill-grid">\n${skills.map(skillCard).join('\n')}\n</div>` : `<div class="empty">${mascot('poses/shrug_open', 'mascot-empty')}<p>No skills published yet.</p></div>`}
   </div>
 </section>`;
   return layout({ title: 'Skills', description: 'AI skills I publish, one tile per skill.', path: 'skills/', body });
@@ -484,7 +486,7 @@ function seriesPage(s, posts) {
     <h1>${esc(s.title)}</h1>
     <div class="rule" aria-hidden="true"></div>
     <p class="lede">${esc(s.description)}</p>
-    ${list.length ? `<div class="grid">\n${list.map(cardHtml).join('\n')}\n</div>` : `<div class="empty">${mascot('shrug', 'mascot-empty')}<p>No posts in this series yet.</p><a class="btn btn-ghost" href="${BASE}#posts">Browse all posts</a></div>`}
+    ${list.length ? `<div class="grid">\n${list.map(cardHtml).join('\n')}\n</div>` : `<div class="empty">${mascot('poses/shrug_open', 'mascot-empty')}<p>No posts in this series yet.</p><a class="btn btn-ghost" href="${BASE}#posts">Browse all posts</a></div>`}
   </div>
 </section>`;
   return layout({ title: s.title, description: s.description, path: `series/${s.id}/`, body });
@@ -494,7 +496,7 @@ function notFoundPage() {
   const body = `
 <section class="section">
   <div class="wrap narrow">
-    <h1>Page not found</h1>
+    <div class="head-mascot"><h1>Page not found</h1>${mascot('poses/shrug_tilt', 'mascot-thumbs')}</div>
     <div class="rule" aria-hidden="true"></div>
     <p class="lede">That link does not lead anywhere. The post may have moved or the address has a typo.</p>
     <div class="actions"><a class="btn" href="${BASE}">Go to all posts</a></div>

@@ -1,0 +1,346 @@
+[
+  {
+    "id": "point_self",
+    "tags": [
+      "point",
+      "self",
+      "intro",
+      "this"
+    ],
+    "desc": "Points a finger at his chest: \"this one\", \"me\", introducing the point",
+    "w": 349,
+    "h": 400
+  },
+  {
+    "id": "thumbs_up",
+    "tags": [
+      "good",
+      "approve",
+      "cta",
+      "win"
+    ],
+    "desc": "Both thumbs up: approval, win, good news, CTA like/save",
+    "w": 451,
+    "h": 400
+  },
+  {
+    "id": "hands_open",
+    "tags": [
+      "question",
+      "explain",
+      "what",
+      "hook"
+    ],
+    "desc": "Both hands raised open, palms in: \"what?\", explaining, asking a question",
+    "w": 459,
+    "h": 400
+  },
+  {
+    "id": "finger_chin",
+    "tags": [
+      "think",
+      "hmm",
+      "mystery"
+    ],
+    "desc": "Finger touching under the box: quiet thinking, \"hmm\", mystery",
+    "w": 326,
+    "h": 400
+  },
+  {
+    "id": "present_right",
+    "tags": [
+      "present",
+      "intro",
+      "show",
+      "tool"
+    ],
+    "desc": "Open hand presenting to the side: introducing a tool or idea",
+    "w": 478,
+    "h": 400
+  },
+  {
+    "id": "finger_up",
+    "tags": [
+      "idea",
+      "tip",
+      "one",
+      "point"
+    ],
+    "desc": "One finger raised: single idea, tip, \"one thing\"",
+    "w": 400,
+    "h": 400
+  },
+  {
+    "id": "stop_palms",
+    "tags": [
+      "stop",
+      "warning",
+      "myth",
+      "no"
+    ],
+    "desc": "Both palms out: stop, warning, myth busting, \"wait\"",
+    "w": 453,
+    "h": 400
+  },
+  {
+    "id": "two_fingers_up",
+    "tags": [
+      "emphasis",
+      "listen",
+      "two",
+      "key"
+    ],
+    "desc": "Both index fingers up: emphasis, \"listen\", two key points",
+    "w": 611,
+    "h": 400
+  },
+  {
+    "id": "point_down",
+    "tags": [
+      "cta",
+      "below",
+      "follow",
+      "save"
+    ],
+    "desc": "Both hands pointing down: \"below\", \"here\", save/follow call to action",
+    "w": 474,
+    "h": 400
+  },
+  {
+    "id": "counting_hand",
+    "tags": [
+      "count",
+      "steps",
+      "list",
+      "number"
+    ],
+    "desc": "Hand raised at chest counting on fingers: steps, numbered lists, how many",
+    "w": 359,
+    "h": 400
+  },
+  {
+    "id": "shrug_open",
+    "tags": [
+      "shrug",
+      "gap",
+      "unknown",
+      "why"
+    ],
+    "desc": "Open-palm shrug: unknown, gap, \"who knows\", trade-off",
+    "w": 490,
+    "h": 400
+  },
+  {
+    "id": "tilt_listen",
+    "tags": [
+      "curious",
+      "listen",
+      "notice"
+    ],
+    "desc": "Box tilted, hand at the side of the box: curious, listening, noticing",
+    "w": 344,
+    "h": 400
+  },
+  {
+    "id": "hands_on_head",
+    "tags": [
+      "overwhelm",
+      "mindblown",
+      "too-much",
+      "problem"
+    ],
+    "desc": "Both hands holding the box top: overwhelmed, mind blown, too much",
+    "w": 517,
+    "h": 400
+  },
+  {
+    "id": "arms_crossed",
+    "tags": [
+      "skeptic",
+      "firm",
+      "rule",
+      "myth"
+    ],
+    "desc": "Arms crossed: skeptical, firm, \"not so fast\", rule or boundary",
+    "w": 349,
+    "h": 400
+  },
+  {
+    "id": "wave",
+    "tags": [
+      "hello",
+      "bye",
+      "cta",
+      "follow"
+    ],
+    "desc": "Hand waving: hello, goodbye, final follow call",
+    "w": 464,
+    "h": 400
+  },
+  {
+    "id": "hands_on_hips",
+    "tags": [
+      "confident",
+      "plan",
+      "ready",
+      "done"
+    ],
+    "desc": "Hands on hips: confident, \"here is the plan\", done, ready",
+    "w": 538,
+    "h": 400
+  },
+  {
+    "id": "tilt_curious",
+    "tags": [
+      "curious",
+      "puzzled",
+      "question",
+      "think"
+    ],
+    "desc": "Box tilted, arms down: curious, puzzled, thinking about a question",
+    "w": 313,
+    "h": 400
+  },
+  {
+    "id": "check_watch",
+    "tags": [
+      "time",
+      "deadline",
+      "speed",
+      "wait"
+    ],
+    "desc": "Looks at his wrist watch: time, deadline, speed, \"how long\"",
+    "w": 428,
+    "h": 400
+  },
+  {
+    "id": "rub_neck",
+    "tags": [
+      "stuck",
+      "problem",
+      "tired",
+      "pain"
+    ],
+    "desc": "Hand at the back of the neck: stuck, tired, awkward problem",
+    "w": 478,
+    "h": 400
+  },
+  {
+    "id": "coffee",
+    "tags": [
+      "casual",
+      "coffee",
+      "break",
+      "intro"
+    ],
+    "desc": "Holds a black mug: casual, weekend, slow start, break",
+    "w": 373,
+    "h": 400
+  },
+  {
+    "id": "notebook",
+    "tags": [
+      "notes",
+      "plan",
+      "roadmap",
+      "learn"
+    ],
+    "desc": "Writes in a small notebook: notes, plan, roadmap, learning",
+    "w": 349,
+    "h": 400
+  },
+  {
+    "id": "peace_sign",
+    "tags": [
+      "two",
+      "celebrate",
+      "bye",
+      "relaxed"
+    ],
+    "desc": "Peace sign: two things, relaxed celebration, sign-off",
+    "w": 429,
+    "h": 400
+  },
+  {
+    "id": "hand_on_chin_tilt",
+    "tags": [
+      "think",
+      "weigh",
+      "decide",
+      "hmm"
+    ],
+    "desc": "Box tilted, hand on chin: deep thinking, weighing options",
+    "w": 308,
+    "h": 400
+  },
+  {
+    "id": "shrug_tilt",
+    "tags": [
+      "confused",
+      "unclear",
+      "shrug"
+    ],
+    "desc": "Tilted shrug with open hands: confused, \"no idea\", unclear",
+    "w": 341,
+    "h": 400
+  },
+  {
+    "id": "present_tilt",
+    "tags": [
+      "offer",
+      "explain",
+      "option"
+    ],
+    "desc": "Tilted box, one open palm out: offering an option, explaining",
+    "w": 326,
+    "h": 400
+  },
+  {
+    "id": "rub_hands",
+    "tags": [
+      "excited",
+      "start",
+      "go",
+      "ready"
+    ],
+    "desc": "Rubbing hands together: excited, let us go, getting started",
+    "w": 390,
+    "h": 400
+  },
+  {
+    "id": "arm_out_side",
+    "tags": [
+      "side",
+      "look",
+      "reach",
+      "this-way"
+    ],
+    "desc": "One arm reaching out to the side: \"over here\", pointing to a side element",
+    "w": 409,
+    "h": 400
+  },
+  {
+    "id": "phone_show",
+    "tags": [
+      "phone",
+      "mobile",
+      "app",
+      "demo"
+    ],
+    "desc": "Shows a phone screen: mobile, app, demo, \"scan this\"",
+    "w": 430,
+    "h": 400
+  },
+  {
+    "id": "headphones_call",
+    "tags": [
+      "audio",
+      "talk",
+      "listen",
+      "podcast"
+    ],
+    "desc": "Big pose with headphones and hand on ear: listening, audio, podcast, a talk",
+    "w": 419,
+    "h": 400
+  }
+]
