@@ -54,8 +54,8 @@
   "series": [
     {
       "id": "salesforce-qa-ai",
-      "title": "Salesforce QA and AI",
-      "description": "How AI changes testing on Salesforce: what to automate, what to review, what to distrust.",
+      "title": "Testing and AI",
+      "description": "How AI changes software testing: what to automate, what to review, what to distrust.",
       "accent": "#58a6ff"
     },
     {
