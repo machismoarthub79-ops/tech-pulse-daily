@@ -24,6 +24,10 @@ jobs:
           node-version: 20
       - uses: actions/configure-pages@v5
         id: pages
+      - name: Sync skills from skills repo (keeps committed snapshot if it fails)
+        run: node scripts/sync-skills.mjs || echo "Skills sync failed, using content/skills.json"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Build site
         run: node build.mjs
         env:

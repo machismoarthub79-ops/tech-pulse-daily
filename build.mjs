@@ -133,6 +133,11 @@ async function loadPosts() {
   return posts.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 }
 
+async function loadSkills() {
+  const raw = await readFile(path.join(ROOT, 'content', 'skills.json'), 'utf8').catch(() => '[]');
+  return JSON.parse(raw);
+}
+
 /* ---------- templates ---------- */
 const abs = (p) => (SITE_URL ? SITE_URL + '/' + p.replace(/^\//, '') : BASE + p.replace(/^\//, ''));
 const slideUrl = (p, f) => `${BASE}posts/${p.slug}/slides/${encodeURIComponent(f)}`;
@@ -189,6 +194,7 @@ ${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">\n<meta name="t
       <a href="${BASE}#posts">Posts</a>
       <a href="${BASE}#series">Series</a>
       <a href="${BASE}projects/">Projects</a>
+      <a href="${BASE}skills/">Skills</a>
       <a href="${BASE}#about">About</a>
       ${config.author.youtube ? `<a class="btn btn-small" href="${esc(config.author.youtube)}" rel="noopener noreferrer" target="_blank">${icon.play} Follow on YouTube</a>` : `<a class="btn btn-small" href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">Follow on LinkedIn ${icon.ext}</a>`}
     </nav>
@@ -200,7 +206,7 @@ ${body}
 <footer class="site-footer">
   <div class="wrap foot">
     <p>&copy; ${new Date().getUTCFullYear()} ${esc(config.author.name)}. Posts first shared on LinkedIn${config.author.instagram ? ' and Instagram' : ''}.</p>
-    <p class="foot-links"><a href="${BASE}projects/">Projects</a><a href="${BASE}feed.xml">${icon.rss} RSS feed</a><a href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn ${icon.ext}</a>${config.author.instagram ? `<a href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Instagram ${icon.ext}</a>` : ''}${config.author.youtube ? `<a href="${esc(config.author.youtube)}" rel="noopener noreferrer" target="_blank">YouTube ${icon.ext}</a>` : ''}</p>
+    <p class="foot-links"><a href="${BASE}projects/">Projects</a><a href="${BASE}skills/">Skills</a><a href="${BASE}feed.xml">${icon.rss} RSS feed</a><a href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">LinkedIn ${icon.ext}</a>${config.author.instagram ? `<a href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Instagram ${icon.ext}</a>` : ''}${config.author.youtube ? `<a href="${esc(config.author.youtube)}" rel="noopener noreferrer" target="_blank">YouTube ${icon.ext}</a>` : ''}</p>
   </div>
 </footer>
 <script src="${BASE}assets/bg.js" defer></script>
@@ -294,7 +300,7 @@ ${chips}
 ${posts.map(cardHtml).join('\n')}
     </div>
     <div class="empty" id="empty" hidden>
-      ${mascot('shrug', 'mascot-empty')}
+      ${mascot('poses/shrug_open', 'mascot-empty')}
       <p>No posts match that search.</p>
       <button class="btn btn-ghost" type="button" id="reset">Clear search and filters</button>
     </div>
@@ -303,7 +309,7 @@ ${posts.map(cardHtml).join('\n')}
 
 <section id="series" class="section">
   <div class="wrap">
-    <div class="section-head"><div class="head-mascot"><h2>Series</h2>${mascot('thumbs', 'mascot-thumbs')}</div></div>
+    <div class="section-head"><div class="head-mascot"><h2>Series</h2>${mascot('poses/counting_hand', 'mascot-thumbs')}</div></div>
     <div class="series-grid">
 ${seriesCards}
     </div>
@@ -371,7 +377,7 @@ ${p.slides.map((_, n) => `      <button type="button" class="dot" data-i="${n}" 
 ${p.html}
         </div>
         <aside class="follow" aria-label="Follow">
-          <p class="follow-title">Follow for more</p>
+          <div class="follow-head"><p class="follow-title">Follow for more</p>${mascot('poses/point_down', 'mascot-follow')}</div>
           <div class="actions">
             ${config.author.youtube ? `<a class="btn" href="${esc(config.author.youtube)}" rel="noopener noreferrer" target="_blank">${icon.play} Follow on YouTube</a>` : ''}
             ${config.author.instagram ? `<a class="btn btn-ghost" href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Follow ${esc(config.author.instagramHandle || 'on Instagram')} ${icon.ext}</a>` : ''}
@@ -430,6 +436,47 @@ ${list.map(projectCard).join('\n')}
   return layout({ title: 'Projects', description: 'Projects built or in progress.', path: 'projects/', body });
 }
 
+// Pick a mascot pose that fits the skill's content. Override by setting "mascot" on a skill entry.
+const MASCOT_RULES = [
+  [/image|photo|picture|video|design|visual|upscal|logo|slide|diagram/i, 'present_tilt'],
+  [/phone|mobile|app\b|demo/i, 'phone_show'],
+  [/code|script|build|deploy|test|debug|git|api|automat|data|sql|cli/i, 'rub_hands'],
+  [/review|audit|check|validate|lint|security|warn|block/i, 'arms_crossed'],
+  [/write|summar|explain|teach|learn|guide|plan|note/i, 'notebook'],
+  [/audio|podcast|voice|speech|listen/i, 'headphones_call'],
+];
+const MASCOT_POOL = ['finger_up', 'thumbs_up', 'hands_on_hips', 'point_self', 'peace_sign'];
+const skillMascot = (k, i) => 'poses/' + (k.mascot || (MASCOT_RULES.find(([re]) => re.test(`${k.name} ${k.description}`)) || [])[1] || MASCOT_POOL[i % MASCOT_POOL.length]);
+const titleCase = (s) => s.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+const ACCENTS = ['#3fb950', '#58a6ff', '#e3b341', '#f85149'];
+
+function skillCard(k, i) {
+  const repoUrl = `https://github.com/${config.skillsRepo.repo}`;
+  const folderUrl = `${repoUrl}/tree/${config.skillsRepo.branch}/skills/${encodeURIComponent(k.id)}`;
+  return `<article class="skill" id="${esc(k.id)}" style="--accent:${k.accent || ACCENTS[i % ACCENTS.length]}">
+      <div class="skill-head"><div><p class="series-name">Claude skill</p><h2>${esc(titleCase(k.name))}</h2></div>${mascot(skillMascot(k, i), 'mascot-skill')}</div>
+      <p class="skill-sum">${esc(k.description)}</p>
+      <code class="skill-id">${esc(k.id)}</code>
+      <div class="project-links"><a class="btn" href="${esc(folderUrl)}" rel="noopener noreferrer" target="_blank">View skill ${icon.ext}</a><a class="btn btn-ghost" href="${esc(repoUrl)}#install" rel="noopener noreferrer" target="_blank">How to install ${icon.ext}</a></div>
+    </article>`;
+}
+
+function skillsPage(skills) {
+  const repoUrl = `https://github.com/${config.skillsRepo.repo}`;
+  const body = `
+<section class="section skills-page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${BASE}">Home</a><span aria-hidden="true">/</span><span>Skills</span></nav>
+    <div class="head-mascot"><h1>Skills</h1>${mascot('poses/present_right', 'mascot-thumbs')}</div>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lede">Reusable skills I build for AI assistants like Claude. Each tile is one skill from my open repo. Copy the folder and it works.</p>
+    <p class="status">${skills.length} ${skills.length === 1 ? 'skill' : 'skills'} &middot; <a href="${esc(repoUrl)}" rel="noopener noreferrer" target="_blank">machismoarthub79-ops/claude-skills</a></p>
+    ${skills.length ? `<div class="skill-grid">\n${skills.map(skillCard).join('\n')}\n</div>` : `<div class="empty">${mascot('poses/shrug_open', 'mascot-empty')}<p>No skills published yet.</p></div>`}
+  </div>
+</section>`;
+  return layout({ title: 'Skills', description: 'AI skills I publish, one tile per skill.', path: 'skills/', body });
+}
+
 function seriesPage(s, posts) {
   const list = posts.filter((p) => p.series === s.id);
   const body = `
@@ -439,7 +486,7 @@ function seriesPage(s, posts) {
     <h1>${esc(s.title)}</h1>
     <div class="rule" aria-hidden="true"></div>
     <p class="lede">${esc(s.description)}</p>
-    ${list.length ? `<div class="grid">\n${list.map(cardHtml).join('\n')}\n</div>` : `<div class="empty">${mascot('shrug', 'mascot-empty')}<p>No posts in this series yet.</p><a class="btn btn-ghost" href="${BASE}#posts">Browse all posts</a></div>`}
+    ${list.length ? `<div class="grid">\n${list.map(cardHtml).join('\n')}\n</div>` : `<div class="empty">${mascot('poses/shrug_open', 'mascot-empty')}<p>No posts in this series yet.</p><a class="btn btn-ghost" href="${BASE}#posts">Browse all posts</a></div>`}
   </div>
 </section>`;
   return layout({ title: s.title, description: s.description, path: `series/${s.id}/`, body });
@@ -449,7 +496,7 @@ function notFoundPage() {
   const body = `
 <section class="section">
   <div class="wrap narrow">
-    <h1>Page not found</h1>
+    <div class="head-mascot"><h1>Page not found</h1>${mascot('poses/shrug_tilt', 'mascot-thumbs')}</div>
     <div class="rule" aria-hidden="true"></div>
     <p class="lede">That link does not lead anywhere. The post may have moved or the address has a typo.</p>
     <div class="actions"><a class="btn" href="${BASE}">Go to all posts</a></div>
@@ -479,7 +526,7 @@ ${items}
 }
 
 function sitemapXml(posts) {
-  const urls = ['', ...((config.projects ?? []).length ? ['projects/'] : []), ...config.series.map((s) => `series/${s.id}/`), ...posts.map((p) => `posts/${p.slug}/`)];
+  const urls = ['', ...((config.projects ?? []).length ? ['projects/'] : []), 'skills/', ...config.series.map((s) => `series/${s.id}/`), ...posts.map((p) => `posts/${p.slug}/`)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${esc(abs(u))}</loc></url>`).join('\n')}
@@ -495,6 +542,7 @@ async function write(rel, content) {
 }
 
 const posts = await loadPosts();
+const skills = await loadSkills();
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 await cp(path.join(ROOT, 'src', 'assets'), path.join(OUT, 'assets'), { recursive: true });
@@ -503,6 +551,7 @@ await write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0
 await write('index.html', homePage(posts));
 await write('404.html', notFoundPage());
 if ((config.projects ?? []).length) await write('projects/index.html', projectsPage());
+await write('skills/index.html', skillsPage(skills));
 for (const s of config.series) await write(`series/${s.id}/index.html`, seriesPage(s, posts));
 for (const p of posts) {
   await write(`posts/${p.slug}/index.html`, postPage(p, posts));
@@ -512,4 +561,4 @@ await write('feed.xml', feedXml(posts));
 await write('sitemap.xml', sitemapXml(posts));
 await write('robots.txt', `User-agent: *\nAllow: /\n${SITE_URL ? `Sitemap: ${SITE_URL}/sitemap.xml\n` : ''}`);
 
-console.log(`Built ${posts.length} post(s), ${config.series.length} series -> dist/ (base "${BASE}")`);
+console.log(`Built ${posts.length} post(s), ${config.series.length} series, ${skills.length} skill(s) -> dist/ (base "${BASE}")`);

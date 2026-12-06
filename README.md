@@ -17,6 +17,20 @@ This creates `content/posts/my-post-slug/` with a `post.md` and an empty `slides
 
 Front matter fields: `title`, `date` (YYYY-MM-DD), `series`, `tags`, `summary`, `linkedin`, `instagram`, `youtube`, and `draft: true` to hide a post.
 
+## Skills page
+
+`/skills/` shows one tile per skill folder in the skills repo set in `site.config.json` (`skillsRepo`). Each folder under `skills/` with a `SKILL.md` (`name` and `description` in its front matter) becomes a tile, and the mascot pose is picked from the skill's text.
+
+```bash
+node scripts/sync-skills.mjs   # refresh content/skills.json from GitHub
+```
+
+The deploy workflow runs the sync before every build. Run it yourself and commit `content/skills.json` if you want the snapshot updated. Pose rules live in `MASCOT_RULES` in `build.mjs`.
+
+## Mascot poses
+
+`src/assets/mascot/poses/` holds 29 poses, shown with `mascot('poses/<id>', 'css-class')` in `build.mjs`. `content/mascot-poses.json` lists each pose with tags and a use hint. The full source library (`content/mascot/mascot_poses_library.json`) and the contact sheet next to it are kept for reference and are not published.
+
 ## Preview locally
 
 ```bash

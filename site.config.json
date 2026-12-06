@@ -11,6 +11,10 @@
     "instagramHandle": "@alt_ai_shift",
     "youtube": "https://youtube.com/@altaishift"
   },
+  "skillsRepo": {
+    "repo": "machismoarthub79-ops/claude-skills",
+    "branch": "main"
+  },
   "projects": [
     {
       "id": "wrux",
