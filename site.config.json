@@ -1,7 +1,7 @@
 {
   "title": "Tech Pulse Daily",
-  "tagline": "Salesforce QA, AI and tech careers, one slide at a time.",
-  "description": "LinkedIn carousel posts on Salesforce QA, AI and tech careers, collected as readable articles.",
+  "tagline": "Software testing, AI and tech careers, one slide at a time.",
+  "description": "LinkedIn carousel posts on software testing, AI and tech careers, collected as readable articles.",
   "siteUrl": "",
   "author": {
     "name": "Manikanth M",
@@ -54,8 +54,8 @@
   "series": [
     {
       "id": "salesforce-qa-ai",
-      "title": "Salesforce QA and AI",
-      "description": "How AI changes testing on Salesforce: what to automate, what to review, what to distrust.",
+      "title": "Testing and AI",
+      "description": "How AI changes software testing: what to automate, what to review, what to distrust.",
       "accent": "#58a6ff"
     },
     {
