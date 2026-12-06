@@ -273,6 +273,7 @@ function homePage(posts) {
       <p class="lede">Every LinkedIn carousel I publish, collected here as a readable article with the original slides. Browse by series, search by topic, and share any post with a link.</p>
       <div class="actions">
         <a class="btn" href="#posts">Browse posts</a>
+        <a class="btn btn-ghost" href="${BASE}skills/">Browse skills</a>
         <a class="btn btn-ghost" href="${esc(config.author.linkedin)}" rel="noopener noreferrer" target="_blank">Follow on LinkedIn ${icon.ext}</a>
         ${config.author.instagram ? `<a class="btn btn-ghost" href="${esc(config.author.instagram)}" rel="noopener noreferrer" target="_blank">Follow on Instagram ${icon.ext}</a>` : ''}
         ${config.author.youtube ? `<a class="btn btn-ghost" href="${esc(config.author.youtube)}" rel="noopener noreferrer" target="_blank">${icon.play} Follow on YouTube</a>` : ''}
