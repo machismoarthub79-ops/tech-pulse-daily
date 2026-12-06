@@ -25,7 +25,29 @@ Front matter fields: `title`, `date` (YYYY-MM-DD), `series`, `tags`, `summary`, 
 node scripts/sync-skills.mjs   # refresh content/skills.json from GitHub
 ```
 
-The deploy workflow runs the sync before every build. Run it yourself and commit `content/skills.json` if you want the snapshot updated. Pose rules live in `MASCOT_RULES` in `build.mjs`.
+The deploy workflow runs the sync before every build, and also runs on its own every 6 hours, so a new skill shows up within 6 hours with no action. For instant updates, add `.github/workflows/notify-site.yml` to the skills repo:
+
+```yaml
+name: Notify site
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**"]
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: >
+          curl -fsS -X POST
+          -H "Authorization: Bearer ${{ secrets.SITE_DISPATCH_TOKEN }}"
+          -H "Accept: application/vnd.github+json"
+          https://api.github.com/repos/machismoarthub79-ops/tech-pulse-daily/dispatches
+          -d '{"event_type":"skills-updated"}'
+```
+
+`SITE_DISPATCH_TOKEN` is a fine-grained token with **Contents: read and write** on `tech-pulse-daily` only, saved as a secret in the skills repo.
+
+Note: scheduled workflows stop after 60 days without repo activity. A new post or any commit resets that. Run it yourself and commit `content/skills.json` if you want the snapshot updated. Pose rules live in `MASCOT_RULES` in `build.mjs`.
 
 ## Mascot poses
 
