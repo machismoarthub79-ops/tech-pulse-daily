@@ -6,7 +6,7 @@ tags: [ai-testing, qa, critical-thinking, automation-bias, ai-incidents]
 summary: Higher AI use goes with lower critical thinking, routine work is where testers keep their judgment sharp, and one reported case shows what happens when a team stops checking. Here is the evidence and a checklist to keep your testing skills sharp.
 linkedin: https://lnkd.in/p/gyPmr-Zf
 instagram: https://www.instagram.com/reel/Dgn2UJAKNFi/
-youtube: https://youtube.com/shorts/zJr20clys6g
+youtube: https://youtu.be/BBpLsCQLf1E
 ---
 
 AI makes testing faster. It can also make testers worse at the exact work AI takes over. This post pulls together research on AI use and critical thinking, the automation bias that follows, the rise in reported AI incidents, and one cautionary case that cost a reported $6M. It ends with a checklist to keep your judgment sharp.
