@@ -1,0 +1,7 @@
+[
+  {
+    "id": "image-upscaler",
+    "name": "image-upscaler",
+    "description": "Upscale images (2x/3x/4x) attached in chat or from a folder on the user's computer, using AI super-resolution (EDSR / FSRCNN)."
+  }
+]

@@ -17,6 +17,16 @@ This creates `content/posts/my-post-slug/` with a `post.md` and an empty `slides
 
 Front matter fields: `title`, `date` (YYYY-MM-DD), `series`, `tags`, `summary`, `linkedin`, `instagram`, `youtube`, and `draft: true` to hide a post.
 
+## Skills page
+
+`/skills/` shows one tile per skill folder in the skills repo set in `site.config.json` (`skillsRepo`). Each folder under `skills/` with a `SKILL.md` (`name` and `description` in its front matter) becomes a tile, and the mascot pose is picked from the skill's text.
+
+```bash
+node scripts/sync-skills.mjs   # refresh content/skills.json from GitHub
+```
+
+The deploy workflow runs the sync before every build. Run it yourself and commit `content/skills.json` if you want the snapshot updated. Add `"mascot": "laptop"` (wave, present, laptop, thumbs, crossed, shrug) to a skill in that file to force a pose, though the next sync overwrites it.
+
 ## Preview locally
 
 ```bash
