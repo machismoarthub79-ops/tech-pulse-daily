@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Pick up new skills from the claude-skills repo: every 6 hours, or instantly
+  # when that repo sends a "skills-updated" dispatch (see README).
+  schedule:
+    - cron: "17 */6 * * *"
+  repository_dispatch:
+    types: [skills-updated]
 
 permissions:
   contents: read
