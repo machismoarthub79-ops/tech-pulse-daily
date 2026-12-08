@@ -3,6 +3,9 @@ title: 3 Things Are Squeezing QA. AI Is Not #1.
 date: 2026-12-07
 series: salesforce-qa-ai
 tags: [ai-washing, qa, layoffs, ai-testing, tech-careers]
+linkedin: https://lnkd.in/p/dDbm5gbZ
+instagram: https://www.instagram.com/reel/DgrLT1MqsRk/
+youtube: https://youtube.com/shorts/VcYl07ITu0g
 summary: Companies cite AI for record layoffs, yet only 1% of laid-off workers say AI played a role. Here is a countdown of the three real pressures on QA, from AI mandates to a flood of AI-written code to budget cuts in an AI costume, plus a Gallup twist for people who skip AI.
 ---
 
@@ -29,13 +32,16 @@ The mandate says go faster. Trust in the output is not there yet. I read these f
 
 ## #2: The code flood
 
-The second pressure is volume. One industry analysis from Pie in 2025, also cited in the same QA article, reported:
+The second pressure is volume. Two 2025 reports, from Greptile and CodeRabbit, point the same way.
 
-- Average developer output rose 76%, from about 4,450 to 7,839 lines of code per month.
-- AI-written pull requests had about 1.7 times more issues.
-- Logic errors were about 75% more common.
+Greptile's State of AI Coding report found average developer output rose 76%, from about 4,450 to 7,839 lines of code per month.
 
-This is a single analysis and I have not seen the full methodology, so treat it as a signal, not a law. The point still holds: more code is shipping, and someone has to test all of it.
+CodeRabbit analyzed 470 open-source pull requests, 320 co-written with AI and 150 human-only, and found:
+
+- AI-written pull requests had about 1.7 times more issues, 10.83 per PR against 6.45.
+- Logic and correctness issues were about 75% more common.
+
+Both are vendor reports on limited samples, so treat them as a signal, not a law. The point still holds: more code is shipping, and someone has to test all of it.
 
 ## #1: Budget cuts in an AI costume
 
@@ -72,7 +78,9 @@ Test the AI, too.
 - [Fast Company: CEOs blame AI for layoffs, workers disagree (Gallup, 1% of laid-off workers)](https://www.fastcompany.com/91560409/ceos-blame-ai-for-layoffs-workers-disagree)
 - [Fox Business: Workers who do not use AI are more likely to be laid off, Gallup finds](https://foxbusiness.com/economy/ai-adoption-job-security)
 - [Bloomberg via The Star: Tech workers who do not embrace AI face triple the layoff risk](https://www.thestar.com.my/tech/tech-news/2026/06/19/tech-workers-who-dont-embrace-ai-face-triple-the-layoff-risk-gallup-finds)
-- [Pearly Quality: Is QA dying? The real squeeze is not layoffs (Stack Overflow 2025 and Pie 2025 figures)](https://pearlyquality.hu/articles/is-qa-dying-ai/)
+- [Pearly Quality: Is QA dying? The real squeeze is not layoffs (Stack Overflow 2025 figures)](https://pearlyquality.hu/articles/is-qa-dying-ai/)
+- [CodeRabbit: State of AI vs Human Code Generation report, Dec 2025 (1.7x more issues, 75% more logic issues)](https://www.coderabbit.ai/blog/state-of-ai-vs-human-code-generation-report)
+- [eFinancialCareers: Greptile State of AI Coding 2025, lines of code per developer up 76%](https://www.efinancialcareers.com/news/developers-are-doubling-their-code-output-with-ai-is-that-a-bad-thing)
 - [CBS News: AI is the leading reason cited for layoffs, Challenger report, April 2026](https://www.cbsnews.com/news/ai-layoffs-job-cuts-challenger-report-april-2026/)
 - [Challenger report: hiring up 25% over last year, AI shifting the labor market (July 2026)](https://www.challengergray.com/?p=28706)
 - [DEV Community: AI caused 100,000 tech layoffs in 2026, or did it? (Glassdoor economist, via CNBC)](https://dev.to/kawsarlog/ai-caused-100000-tech-layoffs-in-2026-or-did-it-1mbc)
