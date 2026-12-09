@@ -4,9 +4,9 @@ date: 2026-12-09
 series: skill-roadmap
 tags: [free-tools, ai-coding, vercel, supabase, playwright, sentry]
 summary: You can build, host, store data for, test and monitor an app without paying for any of it. Here is the free stack step by step, the limits to read before you rely on it, and the one upgrade worth paying for.
-linkedin:
-instagram:
-youtube:
+linkedin: https://lnkd.in/p/gN2Tgz_U
+instagram: https://www.instagram.com/reel/Dgvf3OwB2A6/
+youtube: https://youtube.com/shorts/aJW8tetDBTg
 ---
 
 A lot of people have an app idea and never start because they think it needs money. It mostly needs time. In December 2026, free tiers cover every stage of a small app: building, hosting, data, testing and monitoring. This post walks through one free stack, the limits worth knowing before you depend on it, and the single thing I think is worth paying for.
