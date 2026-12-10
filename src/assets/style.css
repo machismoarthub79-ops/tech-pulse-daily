@@ -190,9 +190,9 @@ h3 { font-size: 1.125rem; font-weight: 700; }
 .page-btn.current { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 16%, var(--surface)); }
 .page-btn:disabled { opacity: .4; cursor: not-allowed; }
 
-/* titles take the colour of their series */
-.card h3, .series-card h3, .featured-title, .series-page h1, .post h1 { color: var(--accent); }
-.chip[data-filter]:not([data-filter="all"]) { color: var(--accent); }
+/* titles are white and take the series colour on hover or keyboard focus */
+.card h3, .series-card h3, .featured-title, .chip { transition: color .2s; }
+.card:hover h3, .card:focus-within h3, .series-card:hover h3, .series-card:focus-visible h3, .featured:hover .featured-title, .featured:focus-visible .featured-title, .chip[data-filter]:not([data-filter="all"]):hover { color: var(--accent); }
 
 /* series */
 .series-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
