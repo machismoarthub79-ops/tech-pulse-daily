@@ -8,8 +8,8 @@
 
   const CELL = 28;      // must match the CSS grid size
   const INSET = 4;
-  const GREEN = '63,185,80';
-  const RED = '248,81,73';
+  const GREEN = '127,168,119';
+  const RED = '232,112,42';
   const cells = new Map();
   let w = 0, h = 0, raf = 0, last = 0, lastPointer = 0;
 

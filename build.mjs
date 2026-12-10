@@ -96,7 +96,7 @@ function markdown(src) {
 
 /* ---------- load content ---------- */
 const seriesById = new Map(config.series.map((s) => [s.id, s]));
-const fallbackSeries = { id: 'other', title: 'Other', description: '', accent: '#8b949e' };
+const fallbackSeries = { id: 'other', title: 'Other', description: '', accent: '#aeac92' };
 const seriesOf = (p) => seriesById.get(p.series) ?? fallbackSeries;
 
 async function loadPosts() {
@@ -142,7 +142,7 @@ async function loadSkills() {
 const abs = (p) => (SITE_URL ? SITE_URL + '/' + p.replace(/^\//, '') : BASE + p.replace(/^\//, ''));
 const slideUrl = (p, f) => `${BASE}posts/${p.slug}/slides/${encodeURIComponent(f)}`;
 
-const logoMark = `<svg class="logo-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="9" height="9" rx="2" fill="#3fb950"/><rect x="13" y="2" width="9" height="9" rx="2" fill="#58a6ff" opacity=".55"/><rect x="2" y="13" width="9" height="9" rx="2" fill="#f85149" opacity=".8"/><rect x="13" y="13" width="9" height="9" rx="2" fill="#3fb950" opacity=".35"/></svg>`;
+const logoMark = `<svg class="logo-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="9" height="9" rx="2" fill="#7fa877"/><rect x="13" y="2" width="9" height="9" rx="2" fill="#aeac92" opacity=".55"/><rect x="2" y="13" width="9" height="9" rx="2" fill="#e8702a" opacity=".8"/><rect x="13" y="13" width="9" height="9" rx="2" fill="#7fa877" opacity=".35"/></svg>`;
 const icon = {
   arrowL: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   arrowR: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -168,7 +168,7 @@ function layout({ title, description, path: pagePath = '', body, image, type = '
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description || config.description)}">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#102716">
 <link rel="canonical" href="${esc(canonical)}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${esc(config.title)}">
@@ -450,7 +450,7 @@ const MASCOT_RULES = [
 const MASCOT_POOL = ['finger_up', 'thumbs_up', 'hands_on_hips', 'point_self', 'peace_sign'];
 const skillMascot = (k, i) => 'poses/' + (k.mascot || (MASCOT_RULES.find(([re]) => re.test(`${k.name} ${k.description}`)) || [])[1] || MASCOT_POOL[i % MASCOT_POOL.length]);
 const titleCase = (s) => s.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-const ACCENTS = ['#3fb950', '#58a6ff', '#e3b341', '#f85149'];
+const ACCENTS = ['#7fa877', '#e8702a', '#f2a03d', '#aeac92'];
 
 function skillCard(k, i) {
   const repoUrl = `https://github.com/${config.skillsRepo.repo}`;
@@ -549,7 +549,7 @@ await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 await cp(path.join(ROOT, 'src', 'assets'), path.join(OUT, 'assets'), { recursive: true });
 await write('.nojekyll', '');
-await write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0d1117"/><rect x="4" y="4" width="7" height="7" rx="1.5" fill="#3fb950"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="#58a6ff" opacity=".6"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="#f85149"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="#3fb950" opacity=".4"/></svg>`);
+await write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#102716"/><rect x="4" y="4" width="7" height="7" rx="1.5" fill="#7fa877"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="#aeac92" opacity=".6"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="#e8702a"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="#7fa877" opacity=".4"/></svg>`);
 await write('index.html', homePage(posts));
 await write('404.html', notFoundPage());
 if ((config.projects ?? []).length) await write('projects/index.html', projectsPage());
