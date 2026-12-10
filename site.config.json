@@ -21,7 +21,7 @@
       "title": "Wrux",
       "status": "Working on",
       "active": true,
-      "accent": "#e3b341",
+      "accent": "#f2a03d",
       "summary": "A wrist-mounted Linux terminal and smartwatch, built as a personal hardware project.",
       "points": [
         "Raspberry Pi Zero 2 W with a 2-inch SPI display",
@@ -36,7 +36,7 @@
       "title": "French Learning Hub",
       "status": "Built",
       "active": false,
-      "accent": "#58a6ff",
+      "accent": "#7fa877",
       "summary": "A small site for working through a 16-module French curriculum, from the alphabet to asking questions.",
       "points": [
         "Verb conjugation drills covering 676 verbs",
@@ -56,25 +56,25 @@
       "id": "salesforce-qa-ai",
       "title": "Testing and AI",
       "description": "How AI changes software testing: what to automate, what to review, what to distrust.",
-      "accent": "#58a6ff"
+      "accent": "#7fa877"
     },
     {
       "id": "software-jobs-storm",
       "title": "The Software Jobs Storm",
       "description": "Why junior engineer hiring slowed down and what the next few years could look like.",
-      "accent": "#f85149"
+      "accent": "#e8702a"
     },
     {
       "id": "skill-roadmap",
       "title": "Skill Roadmap",
       "description": "The skills worth learning next, one at a time, with free and paid ways to start.",
-      "accent": "#3fb950"
+      "accent": "#aeac92"
     },
     {
       "id": "tech-news",
       "title": "Latest Tech News",
       "description": "Short breakdowns of tech stories that matter to people who build and test software.",
-      "accent": "#e3b341"
+      "accent": "#f2a03d"
     }
   ]
 }
