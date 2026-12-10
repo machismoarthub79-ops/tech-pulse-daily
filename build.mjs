@@ -300,6 +300,7 @@ ${chips}
     <div class="grid" id="grid">
 ${posts.map(cardHtml).join('\n')}
     </div>
+    <nav class="pagination" id="pager" aria-label="Posts pages" hidden></nav>
     <div class="empty" id="empty" hidden>
       ${mascot('poses/shrug_open', 'mascot-empty')}
       <p>No posts match that search.</p>
@@ -487,7 +488,7 @@ function seriesPage(s, posts) {
     <h1>${esc(s.title)}</h1>
     <div class="rule" aria-hidden="true"></div>
     <p class="lede">${esc(s.description)}</p>
-    ${list.length ? `<div class="grid">\n${list.map(cardHtml).join('\n')}\n</div>` : `<div class="empty">${mascot('poses/shrug_open', 'mascot-empty')}<p>No posts in this series yet.</p><a class="btn btn-ghost" href="${BASE}#posts">Browse all posts</a></div>`}
+    ${list.length ? `<div class="grid" data-paginate>\n${list.map(cardHtml).join('\n')}\n</div>\n    <nav class="pagination" data-pager aria-label="Posts pages" hidden></nav>` : `<div class="empty">${mascot('poses/shrug_open', 'mascot-empty')}<p>No posts in this series yet.</p><a class="btn btn-ghost" href="${BASE}#posts">Browse all posts</a></div>`}
   </div>
 </section>`;
   return layout({ title: s.title, description: s.description, path: `series/${s.id}/`, body });

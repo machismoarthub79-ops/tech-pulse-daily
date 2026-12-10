@@ -182,6 +182,18 @@ h3 { font-size: 1.125rem; font-weight: 700; }
 .empty p { margin: 0 0 16px; }
 .empty[hidden] { display: none; }
 
+/* pagination */
+.pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; }
+.pagination[hidden] { display: none; }
+.page-btn { min-width: 44px; min-height: 44px; padding: 0 14px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: background-color .2s, border-color .2s; }
+.page-btn:hover:not(:disabled) { background: var(--surface-2); border-color: #484f58; }
+.page-btn.current { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 16%, var(--surface)); }
+.page-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* titles take the colour of their series */
+.card h3, .series-card h3, .featured-title, .series-page h1, .post h1 { color: var(--accent); }
+.chip[data-filter]:not([data-filter="all"]) { color: var(--accent); }
+
 /* series */
 .series-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .series-card { display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 20px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); color: var(--text); text-decoration: none; transition: background-color .2s, transform .2s var(--ease); }
